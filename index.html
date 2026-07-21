@@ -48,7 +48,7 @@
   }
 
   *{ box-sizing:border-box; }
-  html{ scroll-behavior:smooth; scroll-padding-top:74px; }
+  html{ scroll-behavior:smooth; scroll-padding-top:74px; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   body{
     margin:0;
     background:var(--paper);
@@ -64,6 +64,7 @@
   .mono{ font-family:"IBM Plex Mono",ui-monospace,monospace; }
   a{ color:var(--answered); text-decoration:none; }
   a:hover{ color:var(--ink); }
+  a,button,summary{ -webkit-tap-highlight-color:rgba(15,20,18,.14); }
   ::selection{ background:var(--ink); color:var(--paper); }
   img,svg{ max-width:100%; }
 
@@ -112,6 +113,7 @@
   .btn-ghost{ background:transparent; color:var(--ink); }
   .btn-ghost:hover{ background:var(--ink); color:var(--paper); transform:translateY(-2px); }
   .btn-sm{ padding:9px 16px; font-size:13px; }
+  nav .btn{ white-space:nowrap; }
   .btn svg{ width:16px; height:16px; flex:none; }
   .cta-row{ display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
 
@@ -179,8 +181,12 @@
 
   /* ---------- WHO IT'S FOR ---------- */
   .who-grid{
-    display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    display:grid; grid-template-columns:1fr;
     gap:1px; background:rgba(245,247,244,.14); border:1px solid rgba(245,247,244,.14);
+  }
+  @media (min-width:561px){
+    .who-grid{ grid-template-columns:1fr 1fr; }
+    .who-card:last-child{ grid-column:1 / -1; } /* 5 cards: last spans full width, no empty cell */
   }
   .who-card{ background:var(--ink); padding:22px; }
   .who-card h3{ font-weight:700; font-size:17px; margin:0 0 6px; }
@@ -305,11 +311,35 @@
   .has-js .reveal.in{ opacity:1; transform:none; }
 
   /* ---------- RESPONSIVE ---------- */
+  /* Tablet & desktop tier/does grids are handled by the auto-fit rules above,
+     which already give 3 pricing columns on tablet and collapse gracefully. */
+
+  /* Phones */
   @media (max-width:560px){
     body{ font-size:17px; }
     header.hero{ padding:56px 0 20px; }
+    .sig{ padding:18px 0 54px; }
+    .dark, .does, .pricing, .guarantees, .proof, .faq{ padding-top:52px; padding-bottom:52px; }
+    .closing{ padding:22px 0 72px; }
     .how-row{ grid-template-columns:1fr; gap:4px; }
     .foot-grid{ flex-direction:column; }
+    .tiers{ grid-template-columns:1fr; }            /* one tier per row */
+
+    /* Call-log: stack each row so the number never collides with the outcome */
+    .log-row{ flex-direction:column; align-items:stretch; gap:5px; padding:12px 16px; }
+    .log-left{ justify-content:flex-start; }
+    .log-right{ justify-content:flex-end; }
+    .outcome{ max-width:260px; }                    /* animatable, room for full outcome line */
+    .has-js .log-row:not(.resolved) .outcome{ max-width:0; }
+    .phone-head, .phone-foot{ padding:14px 16px; }
+  }
+
+  /* Very small phones: reclaim horizontal room and shrink the nav CTA */
+  @media (max-width:400px){
+    .wrap, .wrap-wide{ padding-left:18px; padding-right:18px; }
+    nav{ padding:12px 16px; }
+    nav .btn-sm{ padding:8px 12px; font-size:11.5px; }
+    .brand{ font-size:18px; }
   }
 
   /* ---------- REDUCED MOTION ---------- */
