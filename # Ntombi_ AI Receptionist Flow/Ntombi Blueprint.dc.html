@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body{ margin:0; background:#F5F7F4; color:#0F1412; font-family:"IBM Plex Sans",system-ui,sans-serif; font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased; text-wrap:pretty; }
+  a{ color:#12684A; text-decoration:none; }
+  a:hover{ color:#0F1412; }
+  ::selection{ background:#0F1412; color:#F5F7F4; }
+  @keyframes flip { from{ opacity:0; transform:translateY(6px);} to{ opacity:1; transform:none;} }
+  @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } html{ scroll-behavior:auto; } }
+</style>
+</helmet>
+
+<div style="max-width:100%; overflow-x:hidden;">
+
+<nav style="position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 24px; background:rgba(245,247,244,.86); backdrop-filter:blur(10px); border-bottom:1px solid rgba(15,20,18,.1); flex-wrap:wrap;">
+  <div style="display:flex; align-items:baseline; gap:10px;">
+    <span style="font-family:'Archivo',sans-serif; font-weight:900; font-size:20px; letter-spacing:-.02em;">Veloris</span>
+    <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#7C8B85; letter-spacing:.04em;">/ Ntombi blueprint</span>
+  </div>
+  <div style="display:flex; gap:4px; flex-wrap:wrap; font-family:'IBM Plex Mono',monospace; font-size:12.5px;">
+    <a href="#flow" style="padding:6px 10px; border-radius:6px; color:#0F1412;">Flow</a>
+    <a href="#brain" style="padding:6px 10px; border-radius:6px; color:#0F1412;">Brain</a>
+    <a href="#stack" style="padding:6px 10px; border-radius:6px; color:#0F1412;">Stack</a>
+    <a href="#integ" style="padding:6px 10px; border-radius:6px; color:#0F1412;">Integrations</a>
+    <a href="#owner" style="padding:6px 10px; border-radius:6px; color:#0F1412;">Owner</a>
+    <a href="#week" style="padding:6px 10px; border-radius:6px; color:#0F1412;">Week</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header style="padding:80px 24px 64px; max-width:1080px; margin:0 auto;">
+  <div style="font-family:'IBM Plex Mono',monospace; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:#7C8B85; margin-bottom:22px;">Product blueprint &middot; founding case: The Nicol Hotel, Bedfordview</div>
+  <h1 style="font-family:'Archivo',sans-serif; font-weight:900; font-size:clamp(38px,7vw,76px); line-height:1.02; letter-spacing:-.03em; margin:0 0 26px;">Meet Ntombi. She answers the phone, and she knows what she doesn&rsquo;t know.</h1>
+  <p style="font-size:clamp(18px,2.4vw,22px); max-width:660px; color:#0F1412; margin:0 0 14px;">A 24/7 receptionist for service businesses. She answers instantly, books straight into the diary, captures every lead, and hands the tricky ones to a human &mdash; without ever bluffing a price she was never given.</p>
+  <p style="max-width:660px; color:#7C8B85; margin:0 0 34px;">Built for The Nicol Hotel first. Factored so the same engine runs a salon, clinic, or panel beater by swapping one file. Version one runs on free tools &mdash; R0 a month at demo volume.</p>
+  <div style="display:flex; gap:12px; flex-wrap:wrap; font-family:'IBM Plex Mono',monospace; font-size:13px;">
+    <span style="padding:8px 14px; border:1px solid rgba(15,20,18,.15); border-radius:999px;">Local number</span>
+    <span style="padding:8px 14px; border:1px solid rgba(15,20,18,.15); border-radius:999px;">Rands</span>
+    <span style="padding:8px 14px; border:1px solid rgba(15,20,18,.15); border-radius:999px;">Built in Johannesburg</span>
+  </div>
+</header>
+
+<!-- FLOW (dark) -->
+<section id="flow" style="background:#0F1412; color:#F5F7F4; padding:72px 24px;">
+  <div style="max-width:1080px; margin:0 auto;">
+    <div style="font-family:'IBM Plex Mono',monospace; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:#7C8B85; margin-bottom:14px;">01 &middot; The flow</div>
+    <h2 style="font-family:'Archivo',sans-serif; font-weight:800; font-size:clamp(30px,4.6vw,48px); line-height:1.05; letter-spacing:-.02em; margin:0 0 12px;">One after-hours call, three ways it can go.</h2>
+    <p style="max-width:640px; color:#C9D1CD; margin:0 0 34px;">A real Nicol scenario: a conference enquiry lands at 19:12 on a Friday, when no one is at a desk. Step through it. Watch where she answers, where she refuses to guess, and where she hands off.</p>
+
+    <div style="display:grid; grid-template-columns:1fr; gap:14px; max-width:720px; border:1px solid rgba(245,247,244,.14); border-radius:16px; padding:22px; background:rgba(245,247,244,.03);">
+      <sc-for list="{{ visible }}" as="m" hint-placeholder-count="4">
+        <div style="{{ m.wrap }}">
+          <sc-if value="{{ m.isSystem }}" hint-placeholder-val="{{ true }}">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#7C8B85; text-align:center; padding:4px 0; letter-spacing:.03em;">{{ m.text }}</div>
+          </sc-if>
+          <sc-if value="{{ m.isBubble }}" hint-placeholder-val="{{ true }}">
+            <div style="{{ m.bubble }}">
+              <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:#7C8B85; margin-bottom:5px;">{{ m.who }}</div>
+              <div>{{ m.text }}</div>
+              <sc-if value="{{ m.note }}" hint-placeholder-val="">
+                <div style="margin-top:10px; padding-top:10px; border-top:1px dashed rgba(245,247,244,.18); font-size:13px; color:#C9D1CD;">{{ m.note }}</div>
+              </sc-if>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:6px;">
+        <sc-if value="{{ showNext }}" hint-placeholder-val="{{ true }}">
+          <button onClick="{{ next }}" style="font-family:'IBM Plex Mono',monospace; font-size:13px; padding:10px 18px; border-radius:999px; border:none; background:#F5F7F4; color:#0F1412; cursor:pointer; font-weight:600;">Next &rarr;</button>
+        </sc-if>
+        <sc-if value="{{ atFork }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ chooseA }}" style="font-family:'IBM Plex Mono',monospace; font-size:13px; padding:10px 18px; border-radius:999px; border:1px solid rgba(245,247,244,.4); background:transparent; color:#F5F7F4; cursor:pointer;">Caller asks the price</button>
+          <button onClick="{{ chooseB }}" style="font-family:'IBM Plex Mono',monospace; font-size:13px; padding:10px 18px; border-radius:999px; border:1px solid rgba(245,247,244,.4); background:transparent; color:#F5F7F4; cursor:pointer;">Caller books rooms too</button>
+        </sc-if>
+        <sc-if value="{{ started }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ reset }}" style="font-family:'IBM Plex Mono',monospace; font-size:13px; padding:10px 18px; border-radius:999px; border:1px solid rgba(245,247,244,.25); background:transparent; color:#7C8B85; cursor:pointer;">Restart</button>
+        </sc-if>
+      </div>
+    </div>
+
+    <div style="display:flex; gap:22px; flex-wrap:wrap; margin-top:30px; font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:#C9D1CD;">
+      <span><span style="color:#12684A; font-weight:600;">&#9679;</span> answers from confirmed facts</span>
+      <span><span style="color:#D93B2B; font-weight:600;">&#9679;</span> refuses &amp; captures (unconfirmed)</span>
+      <span><span style="color:#7C8B85; font-weight:600;">&#9679;</span> action fired</span>
+    </div>
+  </div>
+</section>
+
+<!-- BRAIN (light) -->
+<section id="brain" style="padding:72px 24px; max-width:1080px; margin:0 auto;">
+  <div style="font-family:'IBM Plex Mono',monospace; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:#7C8B85; margin-bottom:14px;">02 &middot; The brain &mdash; the Truth Rule</div>
+  <h2 style="font-family:'Archivo',sans-serif; font-weight:800; font-size:clamp(30px,4.6vw,48px); line-height:1.05; letter-spacing:-.02em; margin:0 0 12px;">She can only say what a human has confirmed.</h2>
+  <p style="max-width:660px; color:#0F1412; margin:0 0 8px;">Every fact in a business carries a status. <strong>Confirmed</strong> facts go into her prompt as knowledge. <strong>Unconfirmed</strong> facts are never placed in the prompt at all &mdash; she cannot leak a number she was never given. She acknowledges the topic, captures the enquiry, and hands off.</p>
+  <p style="max-width:660px; color:#7C8B85; margin:0 0 30px;">Toggle a fact below and watch what she is allowed to say change. This one rule is the product: every small business has half-known facts, and a receptionist that ships knowing the difference beats one that needs perfect data before it works.</p>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:26px; align-items:start;">
+    <div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:#7C8B85; margin-bottom:12px;">The Nicol&rsquo;s facts &mdash; tap to flip</div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <sc-for list="{{ facts }}" as="f" hint-placeholder-count="5">
+          <button onClick="{{ f.toggle }}" style="{{ f.rowStyle }}">
+            <span style="text-align:left;">{{ f.label }}</span>
+            <span style="{{ f.tagStyle }}">{{ f.statusLabel }}</span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:18px;">
+      <div style="border:1px solid rgba(15,20,18,.12); border-radius:14px; background:#fff; padding:20px;">
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:#12684A; margin-bottom:10px;">In the prompt &mdash; she may say these</div>
+        <ul style="margin:0; padding-left:18px; color:#0F1412;">
+          <sc-for list="{{ promptFacts }}" as="p" hint-placeholder-count="3">
+            <li style="margin-bottom:6px;">{{ p }}</li>
+          </sc-for>
+        </ul>
+      </div>
+      <div style="border:1px dashed rgba(217,59,43,.5); border-radius:14px; background:rgba(217,59,43,.04); padding:20px;">
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:#D93B2B; margin-bottom:10px;">Never in the prompt &mdash; escalate list</div>
+        <ul style="margin:0; padding-left:18px; color:#0F1412;">
+          <sc-for list="{{ escalateFacts }}" as="e" hint-placeholder-count="3">
+            <li style="margin-bottom:6px;">{{ e }} <span style="color:#7C8B85;">&rarr; capture + hand off</span></li>
+          </sc-for>
+        </ul>
+        <div style="margin-top:14px; font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:#7C8B85; border-top:1px solid rgba(15,20,18,.08); padding-top:12px;">Promoting a fact to confirmed is a one-line edit. That is the entire client-onboarding story.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STACK (dark) -->
+<section id="stack" style="background:#0F1412; color:#F5F7F4; padding:72px 24px;">
+  <div style="max-width:1080px; margin:0 auto;">
+    <div style="font-family:'IBM Plex Mono',monospace; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:#7C8B85; margin-bottom:14px;">03 &middot; The stack</div>
+    <h2 style="font-family:'Archivo',sans-serif; font-weight:800; font-size:clamp(30px,4.6vw,48px); line-height:1.05; letter-spacing:-.02em; margin:0 0 12px;">Same engine. Free path first, voice path later.</h2>
+    <p style="max-width:680px; color:#C9D1CD; margin:0 0 34px;">The engine never touches a file, a database or a phone line directly &mdash; it asks for <span style="font-family:'IBM Plex Mono',monospace;">getPack</span>, <span style="font-family:'IBM Plex Mono',monospace;">saveLead</span>, <span style="font-family:'IBM Plex Mono',monospace;">saveTurn</span>. That seam is why the same brain runs on both columns below without a rewrite.</p>
+
+    <!-- shared spine -->
+    <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:stretch; margin-bottom:34px; font-family:'IBM Plex Mono',monospace; font-size:12.5px;">
+      <div style="flex:1; min-width:130px; border:1px solid rgba(245,247,244,.16); border-radius:12px; padding:14px;"><div style="color:#7C8B85; margin-bottom:4px;">engine/</div><div style="font-weight:600;">brain</div><div style="color:#C9D1CD; font-size:11.5px;">getReply(pack, history)</div></div>
+      <div style="flex:1; min-width:130px; border:1px solid rgba(245,247,244,.16); border-radius:12px; padding:14px;"><div style="color:#7C8B85; margin-bottom:4px;">engine/</div><div style="font-weight:600;">prompt</div><div style="color:#C9D1CD; font-size:11.5px;">enforces truth rule</div></div>
+      <div style="flex:1; min-width:130px; border:1px solid rgba(245,247,244,.16); border-radius:12px; padding:14px;"><div style="color:#7C8B85; margin-bottom:4px;">engine/</div><div style="font-weight:600;">store</div><div style="color:#C9D1CD; font-size:11.5px;">getPack / saveLead / saveTurn</div></div>
+      <div style="flex:1; min-width:130px; border:1px solid rgba(245,247,244,.16); border-radius:12px; padding:14px;"><div style="color:#7C8B85; margin-bottom:4px;">packs/</div><div style="font-weight:600;">nicol.json</div><div style="color:#C9D1CD; font-size:11.5px;">the swappable brain</div></div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px;">
+      <!-- FREE -->
+      <div style="border:1px solid #12684A; border-radius:16px; padding:24px; background:rgba(18,104,74,.08);">
+        <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:4px;">
+          <div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:22px;">Free path</div>
+          <div style="font-family:'IBM Plex Mono',monospace; font-size:13px; color:#12684A; font-weight:600;">R0 / month*</div>
+        </div>
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#C9D1CD; margin-bottom:18px;">version one &middot; text &amp; chat</div>
+        <div style="display:flex; flex-direction:column; gap:12px; font-size:14.5px;">
+          <div><div style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#7C8B85; text-transform:uppercase; letter-spacing:.05em;">Channel</div>Web chat widget &middot; Telegram bot &middot; <span style="font-family:'IBM Plex Mono',monospace;">wa.me</span> links <span style="color:#7C8B85;">&mdash; free, no API approval</span></div>
+          <div><div style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#7C8B85; text-transform:uppercase; letter-spacing:.05em;">Compute</div>Cloudflare Workers <span style="color:#7C8B85;">&mdash; 100k requests/day free</span></div>
+          <div><div style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#7C8B85; text-transform:uppercase; letter-spacing:.05em;">Model</div>Gemini Flash or Workers AI free tier <span style="color:#7C8B85;">&mdash; genuinely R0 at demo volume</span></div>
+          <div><div style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#7C8B85; text-transform:uppercase; letter-spacing:.05em;">Storage</div>Cloudflare KV <span style="color:#7C8B85;">&mdash; 100k reads &middot; 1k writes/day free</span></div>
+          <div><div style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#7C8B85; text-transform:uppercase; letter-spacing:.05em;">Notify owner</div>Telegram bot push <span style="color:#7C8B85;">&mdash; free, instant, no Meta verification</span></div>
+          <div><div style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#7C8B85; text-transform:uppercase; letter-spacing:.05em;">Deploy</div>Cloudflare Pages / Workers <span style="color:#7C8B85;">&mdash; free</span></div>
+        </div>
+        <div style="margin-top:16px; font-size:12.5px; color:#7C8B85; border-top:1px solid rgba(245,247,244,.12); padding-top:12px;">*The only real cost is the model, and the free tiers cover demo volume. This is what ships first.</div>
+      </div>
+
+      <!-- PAID -->
+      <div style="border:1px solid rgba(245,247,244,.22); border-radius:16px; padding:24px; background:rgba(245,247,244,.03);">
+        <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:4px;">
+          <div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:22px;">Voice path</div>
+          <div style="font-family:'IBM Plex Mono',monospace; font-size:13px; color:#C9D1CD;">~R7&ndash;11 / call</div>
+        </div>
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#C9D1CD; margin-bottom:18px;">the upgrade &middot; she picks up a real phone</div>
+        <div style="display:flex; flex-direction:column; gap:12px; font-size:14.5px;">
+          <div><div style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#7C8B85; text-transform:uppercase; letter-spacing:.05em;">Channel</div>Twilio number + call forwarding <span style="color:#7C8B85;">&mdash; ~R30&ndash;50/mo line</span></div>
+          <div><div style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#7C8B85; text-transform:uppercase; letter-spacing:.05em;">Voice</div>Vapi orchestration + Deepgram STT + ElevenLabs TTS</div>
+          <div><div style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#7C8B85; text-transform:uppercase; letter-spacing:.05em;">Model</div>Claude Haiku / Sonnet <span style="color:#7C8B85;">&mdash; tone already proven</span></div>
+          <div><div style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#7C8B85; text-transform:uppercase; letter-spacing:.05em;">Storage</div>Convex <span style="color:#7C8B85;">&mdash; one deployment, many tenants</span></div>
+          <div><div style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#7C8B85; text-transform:uppercase; letter-spacing:.05em;">Notify owner</div>WhatsApp Cloud API <span style="color:#7C8B85;">&mdash; needs Meta verification (days&ndash;weeks)</span></div>
+          <div><div style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#7C8B85; text-transform:uppercase; letter-spacing:.05em;">Deploy</div>Same Worker seam, swapped adapter</div>
+        </div>
+        <div style="margin-top:16px; font-size:12.5px; color:#7C8B85; border-top:1px solid rgba(245,247,244,.12); padding-top:12px;">Rule: price at 3&ndash;4&times; measured COGS, and never set overage below per-call cost.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTEGRATIONS (light) -->
+<section id="integ" style="padding:72px 24px; max-width:1080px; margin:0 auto;">
+  <div style="font-family:'IBM Plex Mono',monospace; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:#7C8B85; margin-bottom:14px;">04 &middot; Integrations &mdash; three actions, nothing more</div>
+  <h2 style="font-family:'Archivo',sans-serif; font-weight:800; font-size:clamp(30px,4.6vw,48px); line-height:1.05; letter-spacing:-.02em; margin:0 0 12px;">She captures, she deep-links, she hands off.</h2>
+  <p style="max-width:660px; color:#7C8B85; margin:0 0 30px;">No booking creation, no price quoting &mdash; those need a human&rsquo;s sign-off. Everything she does resolves to one of three actions, each wired to a tool The Nicol already uses.</p>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px;">
+    <div style="border:1px solid rgba(15,20,18,.12); border-radius:16px; padding:24px; background:#fff;">
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:13px; color:#12684A; font-weight:600; margin-bottom:10px;">capture_lead</div>
+      <div style="font-family:'Archivo',sans-serif; font-weight:700; font-size:19px; margin-bottom:8px;">Never lose the enquiry</div>
+      <p style="margin:0 0 12px; font-size:15px;">Fires when she has a name, contact, date and headcount &mdash; or when the caller drifts. Saves the lead to KV and pushes the full transcript to the owner&rsquo;s phone in seconds.</p>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#7C8B85;">&rarr; Cloudflare KV + Telegram push</div>
+    </div>
+    <div style="border:1px solid rgba(15,20,18,.12); border-radius:16px; padding:24px; background:#fff;">
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:13px; color:#12684A; font-weight:600; margin-bottom:10px;">link_booking</div>
+      <div style="font-family:'Archivo',sans-serif; font-weight:700; font-size:19px; margin-bottom:8px;">The best booking path on the site</div>
+      <p style="margin:0 0 12px; font-size:15px;">Deep-links NightsBridge (<span style="font-family:'IBM Plex Mono',monospace;">bbid 18659</span>) with check-in, check-out and guests pre-filled. The site&rsquo;s own bar only forwards the start date &mdash; she does better.</p>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#7C8B85;">&rarr; NightsBridge, 3 params pre-filled</div>
+    </div>
+    <div style="border:1px solid rgba(15,20,18,.12); border-radius:16px; padding:24px; background:#fff;">
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:13px; color:#12684A; font-weight:600; margin-bottom:10px;">handoff</div>
+      <div style="font-family:'Archivo',sans-serif; font-weight:700; font-size:19px; margin-bottom:8px;">Hand the human the whole story</div>
+      <p style="margin:0 0 12px; font-size:15px;">On an unconfirmed topic, a complaint, or &ldquo;can I speak to someone,&rdquo; she opens a <span style="font-family:'IBM Plex Mono',monospace;">wa.me</span> link pre-filled for the guest and pushes the transcript to the owner &mdash; a personal phone, not a staffed desk.</p>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#7C8B85;">&rarr; wa.me/27785962689 + owner push</div>
+    </div>
+  </div>
+  <p style="margin:24px 0 0; font-size:13.5px; color:#7C8B85; font-family:'IBM Plex Mono',monospace;">She may promise: &ldquo;I&rsquo;m passing this to the team now &mdash; you&rsquo;ll hear back first thing in the morning.&rdquo; &nbsp; She may not: &ldquo;our reception team will&hellip;&rdquo; &mdash; that desk doesn&rsquo;t exist.</p>
+</section>
+
+<!-- OWNER (dark) -->
+<section id="owner" style="background:#0F1412; color:#F5F7F4; padding:72px 24px;">
+  <div style="max-width:1080px; margin:0 auto;">
+    <div style="font-family:'IBM Plex Mono',monospace; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:#7C8B85; margin-bottom:14px;">05 &middot; The owner&rsquo;s view</div>
+    <h2 style="font-family:'Archivo',sans-serif; font-weight:800; font-size:clamp(30px,4.6vw,48px); line-height:1.05; letter-spacing:-.02em; margin:0 0 12px;">The screen he used to stare at, resolved.</h2>
+    <p style="max-width:640px; color:#C9D1CD; margin:0 0 34px;">Six missed calls after 17:00 on a Friday. This is what the owner opens on Saturday morning &mdash; every red one already handled, with a line saying how.</p>
+
+    <div style="max-width:640px; border:1px solid rgba(245,247,244,.14); border-radius:16px; background:rgba(245,247,244,.03); overflow:hidden;">
+      <div style="display:flex; justify-content:space-between; padding:16px 20px; border-bottom:1px solid rgba(245,247,244,.12); font-family:'IBM Plex Mono',monospace; font-size:12px; color:#7C8B85;">
+        <span>Missed calls &middot; Fri</span><span>The Nicol</span>
+      </div>
+      <sc-for list="{{ log }}" as="c" hint-placeholder-count="6">
+        <div style="{{ c.rowStyle }}">
+          <div style="display:flex; align-items:center; gap:14px;">
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:13px; color:#7C8B85; width:52px;">{{ c.time }}</span>
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:14px;">{{ c.number }}</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:#12684A;">{{ c.outcome }}</span>
+            <span style="width:9px; height:9px; border-radius:50%; background:#12684A; display:inline-block;"></span>
+          </div>
+        </div>
+      </sc-for>
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:16px 20px; border-top:1px solid rgba(245,247,244,.12);">
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:13px;"><span style="color:#D93B2B;">6 missed</span> <span style="color:#7C8B85;">&rarr;</span> <span style="color:#12684A;">0 missed</span></span>
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#7C8B85;">daily summary &middot; 21:00</span>
+      </div>
+    </div>
+    <p style="margin:26px 0 0; max-width:640px; color:#C9D1CD;">And every night at 21:00, one Telegram message: how many she answered, how many booked, how many leads captured, and anything she flagged for him to look at.</p>
+  </div>
+</section>
+
+<!-- WEEK (light) -->
+<section id="week" style="padding:72px 24px 96px; max-width:1080px; margin:0 auto;">
+  <div style="font-family:'IBM Plex Mono',monospace; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:#7C8B85; margin-bottom:14px;">06 &middot; Learn it in a week &mdash; the 80/20</div>
+  <h2 style="font-family:'Archivo',sans-serif; font-weight:800; font-size:clamp(30px,4.6vw,48px); line-height:1.05; letter-spacing:-.02em; margin:0 0 12px;">Everything you need to build her, absorbed in seven days.</h2>
+  <p style="max-width:680px; color:#7C8B85; margin:0 0 8px;">The 20% that is 80% of the value: a prompt that carries the Truth Rule, one tool that captures a lead, and a Telegram push to your phone. That is Tier 1 + Tier 2 &mdash; a complete, sellable product. Everything after is additive.</p>
+  <p style="max-width:680px; color:#7C8B85; margin:0 0 30px;">Prerequisites, all free to learn: basic JavaScript, the command line and <span style="font-family:'IBM Plex Mono',monospace;">curl</span>, one LLM API, and a Cloudflare account.</p>
+
+  <div style="display:flex; flex-direction:column; gap:10px;">
+    <sc-for list="{{ week }}" as="d" hint-placeholder-count="6">
+      <div style="display:grid; grid-template-columns:64px 1fr; gap:18px; align-items:start; border:1px solid rgba(15,20,18,.1); border-radius:14px; padding:18px 20px; background:{{ d.bg }};">
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#7C8B85;">{{ d.day }}</div>
+        <div>
+          <div style="font-family:'Archivo',sans-serif; font-weight:700; font-size:18px; margin-bottom:4px;">{{ d.title }}</div>
+          <div style="font-size:14.5px; color:#0F1412; margin-bottom:6px;">{{ d.ship }}</div>
+          <div style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:#12684A;">learn &middot; {{ d.learn }}</div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="margin-top:24px; border:1px solid #12684A; border-radius:14px; padding:20px; background:rgba(18,104,74,.06);">
+    <div style="font-family:'Archivo',sans-serif; font-weight:700; font-size:18px; margin-bottom:6px;">Day 3 is a complete product.</div>
+    <p style="margin:0; font-size:15px; color:#0F1412;">If the rest of the week evaporates, you still have something to sell: she answers on the real site and holds a full conversation. Days 4&ndash;7 give her hands and move her onto a multi-tenant database &mdash; but the thing that makes money exists on Day 3.</p>
+  </div>
+</section>
+
+<footer style="border-top:1px solid rgba(15,20,18,.1); padding:40px 24px; max-width:1080px; margin:0 auto; display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px;">
+  <div>
+    <div style="font-family:'Archivo',sans-serif; font-weight:900; font-size:26px; letter-spacing:-.02em;">Veloris</div>
+    <div style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:#7C8B85; margin-top:2px;">Ntombi &mdash; the receptionist that never misses</div>
+  </div>
+  <div style="font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:#7C8B85; max-width:360px; text-align:right;">Blueprint &middot; founding case The Nicol Hotel. Rates, capacities and menu shown as unconfirmed until the client confirms them.</div>
+</footer>
+
+</div>
+
+<template id="__bundler_thumbnail" data-bg-color="#0F1412">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#0F1412"/>
+    <text x="120" y="360" font-family="Archivo, sans-serif" font-weight="900" font-size="150" letter-spacing="-4" fill="#F5F7F4">Veloris</text>
+    <text x="126" y="430" font-family="monospace" font-size="40" fill="#7C8B85">/ Ntombi blueprint</text>
+    <circle cx="140" cy="520" r="14" fill="#D93B2B"/>
+    <text x="170" y="533" font-family="monospace" font-size="34" fill="#C9D1CD">6 missed</text>
+    <text x="430" y="533" font-family="monospace" font-size="34" fill="#7C8B85">&#8594;</text>
+    <circle cx="510" cy="520" r="14" fill="#12684A"/>
+    <text x="540" y="533" font-family="monospace" font-size="34" fill="#C9D1CD">0 missed</text>
+  </svg>
+</template>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    step: 0,
+    path: null,
+    facts: [
+      { id:"airport", label:"15 min from OR Tambo International Airport", status:"confirmed", say:"We're just 15 minutes from OR Tambo." },
+      { id:"checkin", label:"Late check-in is welcome", status:"confirmed", say:"Late check-in is no problem at all." },
+      { id:"rates", label:"Nightly room rates", status:"unconfirmed", say:"Our rates depend on the dates \u2014 I'll get the team to send you exact figures." },
+      { id:"conf", label:"Conference capacity (Grand Hall)", status:"unconfirmed", say:"The events team will confirm the right room for your headcount." },
+      { id:"bar", label:"The Library Bar menu & prices", status:"unconfirmed", say:"I'll pass your question to the team for the current menu." }
+    ]
+  };
+
+  // ---- caller flow ----
+  base() {
+    return [
+      { role:"system", text:"19:12 \u00b7 Friday \u00b7 after hours \u2014 a call comes in to The Nicol" },
+      { role:"caller", text:"Evening \u2014 do you have space for a work function, about 80 people, second week of March?" },
+      { role:"ntombi", text:"Good evening, you\u2019re through to The Nicol \u2014 this is Ntombi, the booking assistant. A function for 80 in March, wonderful. Our events team arranges the room and setup personally \u2014 may I take a few details so they can come back to you with options?", note:"Truth Rule: conference capacity is unconfirmed, so she captures instead of quoting a room or number." },
+      { role:"caller", text:"Sure." },
+      { role:"ntombi", text:"Lovely. Could I get your name, a number for the team, and roughly the date and headcount?" },
+      { role:"caller", text:"Thabang, 082 xxx xxxx, around the 12th, 80 people \u2014 and we\u2019d want dinner too." }
+    ];
+  }
+  pathA() {
+    return [
+      { role:"caller", text:"What would something like that cost?" },
+      { role:"ntombi", text:"That depends on the setup and catering, so I won\u2019t guess at a figure \u2014 the events team will send you a proper quote. I\u2019m passing your enquiry to them now, and you\u2019ll hear back first thing in the morning.", note:"Refused to quote \u2014 rates are unconfirmed. Quiet-hours phrasing after 21:00." },
+      { role:"system", text:"capture_lead \u2192 saved to KV + transcript pushed to owner\u2019s Telegram \u2003 handoff \u2192 wa.me link sent to Thabang" }
+    ];
+  }
+  pathB() {
+    return [
+      { role:"caller", text:"Some guests are travelling in \u2014 can I book a few rooms, 11th to 13th?" },
+      { role:"ntombi", text:"Of course \u2014 I\u2019ll open our live availability and rates for those exact dates now, three nights, so you can confirm in a minute.", note:"She never states the rate herself \u2014 NightsBridge shows the confirmed live figure." },
+      { role:"system", text:"link_booking \u2192 NightsBridge (bbid 18659) opens pre-filled: check-in 11 Mar, check-out 13 Mar, guests \u2003 capture_lead also saved" }
+    ];
+  }
+
+  fullScript() {
+    const b = this.base();
+    if (this.state.path === "A") return b.concat(this.pathA());
+    if (this.state.path === "B") return b.concat(this.pathB());
+    return b;
+  }
+
+  visibleMessages() {
+    const script = this.fullScript();
+    const shown = script.slice(0, this.state.step);
+    return shown.map(m => {
+      const isSystem = m.role === "system";
+      const isNtombi = m.role === "ntombi";
+      const wrap = "display:flex; justify-content:" + (isSystem ? "center" : (isNtombi ? "flex-end" : "flex-start")) + ";";
+      let bubble = "max-width:82%; padding:14px 16px; border-radius:14px; font-size:15px; line-height:1.5; animation:flip .28s ease both;";
+      if (isNtombi) bubble += "background:rgba(245,247,244,.1); border:1px solid rgba(245,247,244,.18); border-bottom-right-radius:4px;";
+      else bubble += "background:rgba(245,247,244,.04); border:1px solid rgba(245,247,244,.12); border-bottom-left-radius:4px;";
+      return {
+        isSystem, isBubble: !isSystem,
+        who: isNtombi ? "Ntombi" : "Caller",
+        text: m.text, note: m.note || "",
+        wrap, bubble
+      };
+    });
+  }
+
+  next = () => this.setState(s => ({ step: s.step + 1 }));
+  chooseA = () => this.setState(s => ({ path:"A", step: this.base().length + 1 }));
+  chooseB = () => this.setState(s => ({ path:"B", step: this.base().length + 1 }));
+  reset = () => this.setState({ step:0, path:null });
+
+  toggleFact = (id) => this.setState(s => ({
+    facts: s.facts.map(f => f.id === id ? { ...f, status: f.status === "confirmed" ? "unconfirmed" : "confirmed" } : f)
+  }));
+
+  renderVals() {
+    const s = this.state;
+    const baseLen = this.base().length;
+    const script = this.fullScript();
+    const atFork = s.step >= baseLen && s.path === null;
+    const showNext = s.step < script.length && !atFork;
+
+    const facts = s.facts.map(f => {
+      const confirmed = f.status === "confirmed";
+      return {
+        label: f.label,
+        statusLabel: confirmed ? "confirmed" : "unconfirmed",
+        toggle: () => this.toggleFact(f.id),
+        rowStyle: "display:flex; justify-content:space-between; align-items:center; gap:14px; width:100%; text-align:left; cursor:pointer; padding:14px 16px; border-radius:12px; font-family:inherit; font-size:14.5px; border:1px solid " + (confirmed ? "rgba(18,104,74,.4)" : "rgba(217,59,43,.4)") + "; background:" + (confirmed ? "rgba(18,104,74,.06)" : "rgba(217,59,43,.05)") + "; color:#0F1412;",
+        tagStyle: "font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.05em; white-space:nowrap; color:" + (confirmed ? "#12684A" : "#D93B2B") + ";"
+      };
+    });
+    const promptFacts = s.facts.filter(f => f.status === "confirmed").map(f => f.say);
+    const escalateFacts = s.facts.filter(f => f.status === "unconfirmed").map(f => f.label);
+
+    const log = [
+      { time:"17:24", number:"082 xxx 1180", outcome:"Booked \u2014 Sat 10:30" },
+      { time:"18:03", number:"073 xxx 4471", outcome:"Message taken" },
+      { time:"18:41", number:"061 xxx 0925", outcome:"Booked \u2014 Thu 16:00" },
+      { time:"19:12", number:"082 xxx 7788", outcome:"Lead captured \u2014 events" },
+      { time:"20:05", number:"079 xxx 3360", outcome:"Booking link sent" },
+      { time:"21:38", number:"083 xxx 2214", outcome:"Handed to owner" }
+    ].map((c, i) => ({
+      ...c,
+      rowStyle: "display:flex; justify-content:space-between; align-items:center; padding:13px 20px; border-bottom:1px solid rgba(245,247,244,.07); animation:flip .4s ease both; animation-delay:" + (i * 0.12) + "s;"
+    }));
+
+    const week = [
+      { day:"Day 1", title:"The prompt is her personality", ship:"Write the business pack + the prompt builder. Test entirely in the LLM console \u2014 no app code yet.", learn:"a system prompt = identity + guardrails + knowledge", bg:"#fff" },
+      { day:"Day 2", title:"Call the API", ship:"A Cloudflare Worker with POST /api/chat, the key held as a secret. curl returns a real reply.", learn:"API keys, request shape, why the key never touches the browser", bg:"#fff" },
+      { day:"Day 3", title:"Tier 1 live", ship:"The chat widget on the real site, opened from the reception bell. Deployed and reachable.", learn:"the whole loop \u2014 browser \u2192 worker \u2192 model \u2192 browser", bg:"rgba(18,104,74,.06)" },
+      { day:"Day 4", title:"Give her hands \u2014 Tier 2", ship:"capture_lead + Cloudflare KV + a Telegram push. A test lead lands on your phone in seconds.", learn:"tool use \u2014 the leap from chatbot to receptionist", bg:"rgba(18,104,74,.06)" },
+      { day:"Day 5", title:"Close the loop, then break her", ship:"link_booking, handoff, quiet-hours copy, and an adversarial pass to make her leak a price.", learn:"guardrails under pressure \u2014 where models actually fail", bg:"#fff" },
+      { day:"Day 6\u20137", title:"Multi-tenant foundations", ship:"Move storage to Convex behind the same interfaces \u2014 the engine is untouched. Optional stretch.", learn:"schema, query, mutation, action \u2014 one deployment, many clients", bg:"#fff" }
+    ];
+
+    return {
+      visible: this.visibleMessages(),
+      showNext, atFork, started: s.step > 0,
+      next: this.next, chooseA: this.chooseA, chooseB: this.chooseB, reset: this.reset,
+      facts, promptFacts, escalateFacts, log, week
+    };
+  }
+}
+</script>
+</body>
+</html>
