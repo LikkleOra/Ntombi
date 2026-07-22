@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veloris Studio</title>
+<meta name="description" content="You came for the calls. The calls were never the only thing leaking. Veloris Studio is where the rest gets fixed — for the businesses we already work with.">
+
+<meta property="og:title" content="Veloris Studio">
+<meta property="og:description" content="Tell us what's leaking. We'll tell you what we'd build.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Display: Fraunces (the studio's editorial serif). Body + mono: shared with the Ntombi page (IBM Plex Sans / IBM Plex Mono) for continuity. -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F1412;         /* shared with Ntombi page: darkest ink */
+    --ink-raised:#161D19;  /* lifted surface */
+    --ink-line:#26302B;    /* hairlines */
+    --paper:#F5F7F4;       /* shared with Ntombi page: primary text */
+    --steel:#8A978F;       /* secondary text on dark */
+    --brass:#C9A253;       /* the studio's single accent — never red/green (those are Ntombi's product states) */
+    --brass-dim:rgba(201,162,83,.14);
+    --maxw:1080px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  a{color:inherit}
+  a,button{-webkit-tap-highlight-color:rgba(201,162,83,.2)}
+
+  /* ---------- utility label (shared DNA with Ntombi page) ---------- */
+  .mono{
+    font-family:"IBM Plex Mono",ui-monospace,monospace;
+    font-size:12px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--steel);
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:rgba(15,20,18,.82);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--ink-line);
+  }
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{
+    font-family:"Fraunces",serif;
+    font-weight:600;
+    font-size:20px;
+    letter-spacing:.01em;
+  }
+  .brand .studio{color:var(--brass);font-style:italic;font-weight:500}
+  .back{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--steel);text-decoration:none;
+    padding:8px 4px;border-radius:4px;
+    transition:color .2s;
+    white-space:nowrap;
+  }
+  .back:hover,.back:focus-visible{color:var(--paper)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:110px 0 76px;border-bottom:1px solid var(--ink-line)}
+  .hero .eyebrow{margin-bottom:30px;display:block}
+  .hero h1{
+    font-family:"Fraunces",serif;
+    font-weight:400;
+    font-size:clamp(34px,6vw,60px);
+    line-height:1.06;
+    letter-spacing:-.015em;
+    max-width:16ch;
+  }
+  .hero h1 em{font-style:italic;color:var(--brass)}
+  .hero .lede{
+    margin-top:28px;max-width:52ch;color:var(--steel);
+    font-size:clamp(17px,2.1vw,20px);line-height:1.55;
+  }
+
+  /* ---------- diagnosis strip (signature) ---------- */
+  .diag{padding:26px 0 6px}
+  .diag-row{
+    display:flex;gap:16px;align-items:flex-start;
+    padding:18px 0;border-bottom:1px solid var(--ink-line);
+    opacity:0;transform:translateY(14px);
+  }
+  .diag-row.in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease}
+  .tick{
+    flex:none;margin-top:3px;width:18px;height:18px;border-radius:50%;
+    border:1.5px solid var(--brass);position:relative;
+  }
+  .tick::after{
+    content:"";position:absolute;inset:0;margin:auto;
+    width:6px;height:6px;border-radius:50%;background:var(--brass);
+    transform:scale(0);transition:transform .4s ease .2s;
+  }
+  .diag-row.in .tick::after{transform:scale(1)}
+  .diag-row p{font-size:clamp(17px,2.4vw,22px);line-height:1.4;max-width:34ch}
+  .diag-note{margin-top:22px;color:var(--steel);max-width:46ch}
+  .diag-note strong{color:var(--paper);font-weight:600}
+
+  /* ---------- section frame ---------- */
+  .section{padding:76px 0;border-bottom:1px solid var(--ink-line)}
+  .section-head{margin-bottom:44px}
+  .section-head .mono{display:block;margin-bottom:14px}
+  .section-head h2{
+    font-family:"Fraunces",serif;font-weight:400;
+    font-size:clamp(26px,4vw,38px);line-height:1.1;letter-spacing:-.01em;
+    max-width:20ch;
+  }
+
+  /* ---------- lead offer ---------- */
+  .lead{
+    background:var(--ink-raised);
+    border:1px solid var(--ink-line);
+    border-radius:14px;
+    padding:clamp(28px,5vw,52px);
+    position:relative;overflow:hidden;
+  }
+  .lead::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--brass);
+  }
+  .lead .tagline{color:var(--brass);font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:22px;display:block}
+  .lead .symptom{
+    font-family:"Fraunces",serif;font-weight:400;
+    font-size:clamp(23px,3.4vw,34px);line-height:1.28;letter-spacing:-.01em;
+    max-width:26ch;
+  }
+  .lead .fix{margin-top:26px;max-width:50ch;color:var(--steel);font-size:18px}
+  .lead .fix b{color:var(--paper);font-weight:600}
+  .lead .buildline{
+    margin-top:30px;padding-top:24px;border-top:1px solid var(--ink-line);
+    display:flex;flex-wrap:wrap;gap:10px 26px;
+  }
+  .lead .buildline span{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--steel);letter-spacing:.02em}
+  .lead .buildline span b{color:var(--brass);font-weight:500}
+
+  /* ---------- other offers grid ---------- */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--ink-line);border:1px solid var(--ink-line);border-radius:14px;overflow:hidden}
+  .cell{background:var(--ink);padding:clamp(24px,3.4vw,38px);display:flex;flex-direction:column;gap:16px;transition:background .25s}
+  .cell:hover{background:var(--ink-raised)}
+  .cell .mono{color:var(--brass)}
+  .cell .symptom{
+    font-family:"Fraunces",serif;font-weight:400;
+    font-size:clamp(19px,2.5vw,24px);line-height:1.32;letter-spacing:-.005em;
+  }
+  .cell .fix{color:var(--steel);font-size:16px;margin-top:auto}
+  .cell .fix b{color:var(--paper);font-weight:600}
+
+  /* ---------- who it's for ---------- */
+  .forwho .inner{max-width:60ch}
+  .forwho p{font-size:clamp(18px,2.4vw,22px);line-height:1.5;color:var(--paper)}
+  .forwho p + p{margin-top:20px;color:var(--steel);font-size:18px}
+  .forwho .accent{color:var(--brass);font-style:italic;font-family:"Fraunces",serif}
+
+  /* ---------- close ---------- */
+  .close{padding:92px 0 100px;text-align:center}
+  .close h2{
+    font-family:"Fraunces",serif;font-weight:400;
+    font-size:clamp(28px,5vw,46px);line-height:1.12;letter-spacing:-.015em;
+    max-width:20ch;margin:0 auto;
+  }
+  .close h2 em{font-style:italic;color:var(--brass)}
+  .close p{margin:24px auto 0;max-width:46ch;color:var(--steel)}
+  .cta{
+    display:inline-flex;align-items:center;gap:10px;margin-top:40px;
+    background:var(--brass);color:var(--ink);
+    font-family:"IBM Plex Mono",monospace;font-weight:500;
+    font-size:14px;letter-spacing:.06em;text-transform:uppercase;
+    text-decoration:none;padding:17px 34px;border-radius:8px;
+    transition:transform .18s ease,box-shadow .18s ease;
+  }
+  .cta svg{width:18px;height:18px}
+  .cta:hover,.cta:focus-visible{transform:translateY(-2px);box-shadow:0 10px 30px -10px var(--brass-dim),0 0 0 1px var(--brass)}
+  .close .fineprint{margin-top:26px;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--steel)}
+
+  /* ---------- footer ---------- */
+  footer{padding:34px 0;border-top:1px solid var(--ink-line)}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+  footer .mono{color:var(--steel)}
+  footer a{color:var(--steel);text-decoration:none;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;transition:color .2s}
+  footer a:hover,footer a:focus-visible{color:var(--brass)}
+
+  :focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:2px}
+
+  @media(max-width:720px){
+    .grid{grid-template-columns:1fr}
+    .hero{padding:78px 0 56px}
+    .section{padding:60px 0}
+  }
+  @media(max-width:400px){
+    .wrap{padding:0 20px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .diag-row{opacity:1;transform:none;transition:none}
+    .tick::after{transform:scale(1);transition:none}
+    .cta{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand">Veloris <span class="studio">Studio</span></div>
+    <a class="back" href="index.html" aria-label="Back to Ntombi">&larr;&nbsp;Ntombi</a>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow mono">The room behind the phone</span>
+    <h1>You came for the calls. The calls were never the <em>only</em> thing leaking.</h1>
+    <p class="lede">Ntombi stopped you losing customers at the phone. But most businesses leak in more than one place at once &mdash; and you usually can&rsquo;t see the other holes because you&rsquo;re too busy running the shop. This is where we fix the rest.</p>
+  </div>
+</header>
+
+<section class="diag">
+  <div class="wrap">
+    <div class="diag-row"><span class="tick" aria-hidden="true"></span><p>People land on your site, don&rsquo;t trust it, and leave.</p></div>
+    <div class="diag-row"><span class="tick" aria-hidden="true"></span><p>You look like the amateur next to a competitor who isn&rsquo;t better than you.</p></div>
+    <div class="diag-row"><span class="tick" aria-hidden="true"></span><p>The same paperwork eats an evening every week.</p></div>
+    <p class="diag-note"><strong>You didn&rsquo;t have to name these yourself.</strong> That&rsquo;s the point. We go in, find what&rsquo;s costing you, and tell you what we&rsquo;d build &mdash; one problem at a time.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="mono">Start here &middot; the widest leak</span>
+      <h2>Almost every business we look at is losing people before they ever call.</h2>
+    </div>
+
+    <div class="lead">
+      <span class="tagline">The website</span>
+      <p class="symptom">&ldquo;Your site looks like it&rsquo;s from 2015. People land on it, don&rsquo;t trust it, and call the next name on Google before they call you.&rdquo;</p>
+      <p class="fix">We build a site engineered to <b>make the call happen</b> &mdash; fast, clear, and built to convert, not to win design awards. It&rsquo;s the first thing a customer sees and the cheapest place you&rsquo;re currently bleeding.</p>
+      <div class="buildline">
+        <span><b>Built with</b>&nbsp; Next.js &middot; conversion-first design</span>
+        <span><b>You get</b>&nbsp; a site that earns the call</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="mono">Then, once you&rsquo;re in</span>
+      <h2>The other leaks. Sold when you need them, not before.</h2>
+    </div>
+
+    <div class="grid">
+      <div class="cell">
+        <span class="mono">Brand &amp; identity</span>
+        <p class="symptom">&ldquo;Next to my competitor I look like the amateur &mdash; even when my work is better.&rdquo;</p>
+        <p class="fix"><b>We build</b> an identity that finally matches the quality of your actual work.</p>
+      </div>
+      <div class="cell">
+        <span class="mono">Social, run for you</span>
+        <p class="symptom">&ldquo;I know I should be posting. I don&rsquo;t. And when I do, it&rsquo;s rushed and it shows.&rdquo;</p>
+        <p class="fix"><b>We run it</b> &mdash; planned, shot, and scheduled, so it just happens without you.</p>
+      </div>
+      <div class="cell">
+        <span class="mono">Content &amp; video</span>
+        <p class="symptom">&ldquo;I&rsquo;ve got nothing good to actually post. No photos, no video, nothing that looks like me.&rdquo;</p>
+        <p class="fix"><b>We make</b> the content &mdash; video and photography that makes you look as real as you are.</p>
+      </div>
+      <div class="cell">
+        <span class="mono">Paperwork that disappears</span>
+        <p class="symptom">&ldquo;I&rsquo;m drowning in quotes, invoices and intake forms &mdash; the same admin, over and over, eating my evenings.&rdquo;</p>
+        <p class="fix"><b>We build</b> the system that makes it disappear so you stop doing it by hand.</p>
+      </div>
+      <div class="cell">
+        <span class="mono">Operations, joined up</span>
+        <p class="symptom">&ldquo;One job passes through five apps and three people, and something falls through every single time.&rdquo;</p>
+        <p class="fix"><b>We wire it</b> into one flow that runs itself, so nothing slips.</p>
+      </div>
+      <div class="cell">
+        <span class="mono">Something else</span>
+        <p class="symptom">&ldquo;There&rsquo;s a thing that&rsquo;s been costing me for months and I can&rsquo;t quite put my finger on it.&rdquo;</p>
+        <p class="fix"><b>We find it</b> with you, then tell you honestly whether it&rsquo;s worth building.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section forwho">
+  <div class="wrap">
+    <div class="inner">
+      <span class="mono" style="display:block;margin-bottom:20px">Who this is for</span>
+      <p>The studio isn&rsquo;t a second sales pitch. It&rsquo;s for the businesses <span class="accent">we already work with.</span></p>
+      <p>You&rsquo;re running Ntombi. We already know how your customers reach you, where the enquiries pile up, and what your month actually looks like. That means when you ask us to build something, we&rsquo;re not starting from a blank page &mdash; we&rsquo;re building for a business we already understand. That&rsquo;s why the studio only opens once you&rsquo;re in.</p>
+    </div>
+  </div>
+</section>
+
+<section class="close">
+  <div class="wrap">
+    <h2>Tell us what&rsquo;s leaking. We&rsquo;ll tell you what we&rsquo;d <em>build.</em></h2>
+    <p>No menu to pick from, no package to choose. A short conversation about where your business is losing money, and an honest answer on whether it&rsquo;s worth fixing.</p>
+    <a class="cta" href="https://wa.me/27785962689?text=Hi%20Veloris%2C%20I%27m%20a%20client%20and%20I%27d%20like%20to%20talk%20to%20the%20studio%20about%20what%27s%20leaking%20in%20my%20business." target="_blank" rel="noopener">
+      <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.1 19.7L3 29l6.5-1.8A13 13 0 1 0 16 3Zm7.6 18.4c-.3.9-1.8 1.7-2.5 1.8-.6.1-1.5.2-2.4-.2-.6-.2-1.3-.4-2.3-.9-4-1.7-6.6-5.8-6.8-6-.2-.3-1.6-2.1-1.6-4s1-2.9 1.3-3.3c.3-.4.7-.5 1-.5h.7c.2 0 .5 0 .8.6l1.1 2.6c.1.2.2.5 0 .8l-.5.7c-.2.2-.4.4-.2.8.2.4 1 1.6 2.1 2.6 1.4 1.3 2.6 1.7 3 1.9.3.1.6.1.8-.1l1-1.2c.3-.3.5-.3.9-.2l2.5 1.2c.4.2.7.3.8.5.1.2.1 1-.3 1.9Z"/></svg>
+      Start a conversation
+    </a>
+    <p class="fineprint">Built in Johannesburg &middot; for Veloris clients</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="mono">Veloris Studio</span>
+    <a href="index.html">&larr; Back to Ntombi</a>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var rows = document.querySelectorAll('.diag-row');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce || !('IntersectionObserver' in window)){
+      rows.forEach(function(r){r.classList.add('in')});
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          var i = Array.prototype.indexOf.call(rows, e.target);
+          setTimeout(function(){ e.target.classList.add('in'); }, i*180);
+          io.unobserve(e.target);
+        }
+      });
+    },{threshold:.4});
+    rows.forEach(function(r){io.observe(r)});
+  })();
+</script>
+
+</body>
+</html>
