@@ -29,7 +29,7 @@ export default function BackRoomPage() {
           <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-[18px] sm:px-14">
             <div className="flex items-center gap-3">
               <span className="inline-block h-[20px] w-[20px] bg-white" />
-              <span className="font-mono text-lg font-bold text-white">NTOMBI</span>
+              <span className="font-mono text-lg font-bold text-white">Veloris</span>
               <span className="border border-pink px-1.5 py-0.5 font-mono text-[9px] text-pink">BACK ROOM</span>
             </div>
             <Link href="/" className="font-mono text-[12px] uppercase tracking-wider text-mute hover:text-white">

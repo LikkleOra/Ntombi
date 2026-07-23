@@ -8,12 +8,12 @@ export function Footer() {
         <div className="max-w-md">
           <div className="mb-5 flex items-center gap-3">
             <span className="inline-block h-[22px] w-[22px] bg-white" />
-            <span className="font-mono text-xl font-bold text-white">NTOMBI</span>
+            <span className="font-mono text-xl font-bold text-white">Veloris</span>
           </div>
           <p className="mb-2 text-base leading-relaxed text-mute">
-            An AI receptionist for South African service businesses. WhatsApp-native, ZAR-priced, built in Joburg.
+            Ntombi is our AI receptionist for South African service businesses — WhatsApp-native, ZAR-priced, built in Joburg.
           </p>
-          <p className="font-mono text-xs text-mute2">A Veloris product · tpb.studio</p>
+          <p className="font-mono text-xs text-mute2">Veloris · tpb.studio</p>
         </div>
 
         <div className="flex gap-16">
@@ -33,7 +33,7 @@ export function Footer() {
       </div>
 
       <div className="flex flex-wrap justify-between gap-3 pt-7 font-mono text-xs text-mute2">
-        <span>© 2026 Ntombi · Veloris</span>
+        <span>© 2026 Veloris</span>
         <span>Answering your calls while you read this.</span>
       </div>
     </footer>

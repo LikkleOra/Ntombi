@@ -9,7 +9,7 @@ export function Nav() {
       <nav className="flex items-center justify-between px-6 py-[18px] sm:px-14">
         <Link href="/" className="flex items-center gap-3">
           <span className="inline-block h-[22px] w-[22px] bg-ink" />
-          <span className="font-mono text-xl font-bold tracking-tight">NTOMBI</span>
+          <span className="font-mono text-xl font-bold tracking-tight">Veloris</span>
         </Link>
         <div className="flex items-center font-mono text-[13px]">
           <a href="#how" className="hidden px-4 py-3 hover:text-blue sm:block">
