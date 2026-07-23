@@ -1,93 +1,56 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import { TalkToNtombi } from "./TalkToNtombi";
-
-/** Ntombi's typing flourish — the one signature motion, tied to her rhythm. */
-const LINES = [
-  "What kind of business do you run?",
-  "When did you last miss a call?",
-  "Want me to book that for you?",
-  "I can put that straight in your diary.",
-];
-
-function TypingLine() {
-  const [line, setLine] = useState(0);
-  const [text, setText] = useState("");
-  const [phase, setPhase] = useState<"typing" | "hold" | "erasing">("typing");
-
-  useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const full = LINES[line];
-    if (reduce) {
-      setText(full);
-      const t = setTimeout(() => setLine((l) => (l + 1) % LINES.length), 2600);
-      return () => clearTimeout(t);
-    }
-    let t: number;
-    if (phase === "typing") {
-      if (text.length < full.length) {
-        t = window.setTimeout(() => setText(full.slice(0, text.length + 1)), 42);
-      } else {
-        t = window.setTimeout(() => setPhase("hold"), 1400);
-      }
-    } else if (phase === "hold") {
-      t = window.setTimeout(() => setPhase("erasing"), 900);
-    } else {
-      if (text.length > 0) {
-        t = window.setTimeout(() => setText(full.slice(0, text.length - 1)), 22);
-      } else {
-        setLine((l) => (l + 1) % LINES.length);
-        setPhase("typing");
-      }
-    }
-    return () => clearTimeout(t);
-  }, [text, phase, line]);
-
-  return (
-    <div className="inline-flex items-center gap-3 rounded-2xl rounded-bl-sm border border-mist bg-white px-4 py-3 shadow-sm">
-      <span className="grid h-7 w-7 flex-none place-items-center rounded-full bg-core font-mono text-xs font-semibold text-white">
-        N
-      </span>
-      <span className="font-mono text-sm text-abyss">
-        {text}
-        <span className="ml-0.5 inline-block h-4 w-[2px] translate-y-0.5 animate-pulse bg-core align-middle" />
-      </span>
-    </div>
-  );
-}
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden">
-      {/* soft blue wash, no decoration-for-decoration's-sake */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[420px] bg-gradient-to-b from-mist/60 to-transparent" />
-      <div className="mx-auto max-w-6xl px-5 pb-16 pt-20 sm:px-8 sm:pt-28">
-        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-mist bg-white px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-core">
-          <span className="h-1.5 w-1.5 rounded-full bg-core" />
-          Now onboarding SA businesses
+    <section className="px-6 pb-20 pt-16 sm:px-14 sm:pb-24 sm:pt-20">
+      <div className="mb-8 font-mono text-[13px] text-slate sm:mb-10">
+        01 — THE PROBLEM<span className="text-blue"> // </span>you are the answering machine
+      </div>
+
+      <h1 className="max-w-5xl font-mono text-[40px] font-bold leading-[1.06] tracking-[-0.03em] sm:text-[66px]">
+        You hired someone to answer the phone.
+      </h1>
+      <h1 className="mb-8 max-w-5xl font-mono text-[40px] font-bold leading-[1.06] tracking-[-0.03em] text-blue sm:mb-10 sm:text-[66px]">
+        You&rsquo;re still answering the phone.
+      </h1>
+
+      <div className="mb-10 h-0.5 w-full bg-blue" />
+
+      <div className="mb-12 flex max-w-3xl flex-col gap-4 sm:mb-14">
+        {[
+          "Answers every call & WhatsApp, 24/7, three at a time.",
+          "Books jobs, screens time-wasters, and escalates the real ones to you.",
+          "The calls you miss don't leave a message. They call the next name on Google.",
+        ].map((line, i) => (
+          <div key={i} className="flex gap-4 text-lg leading-snug text-stone sm:text-[19px]">
+            <span className="font-mono text-blue">&rarr;</span>
+            {line}
+          </div>
+        ))}
+      </div>
+
+      {/* terminal demo */}
+      <div id="demo" className="max-w-2xl scroll-mt-24 bg-night px-6 py-6 font-mono sm:px-7">
+        <div className="mb-4 flex gap-2">
+          <span className="h-[11px] w-[11px] rounded-full bg-pink" />
+          <span className="h-[11px] w-[11px] rounded-full bg-stone" />
+          <span className="h-[11px] w-[11px] rounded-full bg-stone" />
         </div>
-
-        <h1 className="max-w-[16ch] text-4xl font-semibold leading-[1.05] tracking-tight text-abyss sm:text-6xl">
-          Meet Ntombi. She runs the front of your business.
-        </h1>
-
-        <p className="mt-6 max-w-xl text-lg leading-relaxed text-inkblack/70">
-          She answers the enquiry, works out what the customer needs, and books it — nights, weekends,
-          while you&rsquo;re working. She does for you what we build for every Veloris client:{" "}
-          <span className="text-abyss">she is the product and the demo at once.</span>
-        </p>
-
-        <div className="mt-8 flex flex-wrap items-center gap-3">
-          <TalkToNtombi className="!px-6 !py-3.5 text-base">Talk to Ntombi</TalkToNtombi>
-          <a href="#demo" className="text-sm font-medium text-core underline-offset-4 hover:underline">
-            or watch her work ↓
-          </a>
+        <div className="mb-3 text-[13px] text-mute">
+          $ ring --ntombi <span className="text-lime"># she picks up in seconds</span>
         </div>
-
-        <div className="mt-12">
-          <TypingLine />
+        <div className="flex items-center gap-2.5">
+          <span className="text-[15px] text-blue">&gt;</span>
+          <input
+            placeholder="+27 82 000 0000"
+            aria-label="Your number"
+            className="min-w-0 flex-1 border-b border-edge2 bg-transparent px-0.5 py-2 text-[15px] text-cloud outline-none placeholder:text-mute2"
+          />
+          <TalkToNtombi variant="pink" className="px-5 py-2.5">
+            RING ME
+          </TalkToNtombi>
         </div>
+        <div className="mt-3.5 text-xs text-mute2">// no sign-up. try to break her — that&rsquo;s the point.</div>
       </div>
     </section>
   );

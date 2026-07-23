@@ -1,11 +1,12 @@
 import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
 import { Footer } from "@/components/Footer";
-import { ServiceGrid } from "@/components/ServiceGrid";
-import { ProofStats } from "@/components/ProofStats";
+import { CostCalculator } from "@/components/CostCalculator";
+import { Faq } from "@/components/Faq";
 import { NtombiChat } from "@/components/NtombiChat";
-import { Reveal } from "@/components/Reveal";
 import { TalkToNtombi } from "@/components/TalkToNtombi";
+import { Reveal } from "@/components/Reveal";
+import { TIERS } from "@/lib/pricing";
 
 export default function NtombiPage() {
   return (
@@ -14,102 +15,169 @@ export default function NtombiPage() {
       <main>
         <Hero />
 
-        {/* WHAT SHE DOES — the loop that is the pitch */}
-        <section id="what" className="border-t border-mist/70">
-          <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
-            <Reveal>
-              <span className="font-mono text-[11px] uppercase tracking-wider text-core">What she does</span>
-              <h2 className="mt-3 max-w-2xl text-3xl font-semibold tracking-tight text-abyss sm:text-4xl">
-                One loop, running while you work.
-              </h2>
-            </Reveal>
-            <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-mist bg-mist sm:grid-cols-2 lg:grid-cols-4">
-              {[
-                ["01", "Understands", "Reads the enquiry in plain language — no menus, no forms."],
-                ["02", "Captures", "Pulls out what the customer actually needs and who they are."],
-                ["03", "Routes", "Sends it to the right service, or the right person."],
-                ["04", "Books", "Puts it in the diary and confirms — or hands the tricky part to you."],
-              ].map(([n, h, p], i) => (
-                <Reveal key={n} delay={i * 60} className="bg-white p-6 sm:p-7">
-                  <div className="font-mono text-sm text-core">{n}</div>
-                  <div className="mt-3 text-lg font-semibold text-abyss">{h}</div>
-                  <p className="mt-2 text-sm leading-relaxed text-inkblack/65">{p}</p>
-                </Reveal>
+        {/* BENCHMARK STRIP */}
+        <section className="bg-night px-6 py-16 text-cloud sm:px-14">
+          <div className="grid gap-px border border-edge2 bg-edge2 sm:grid-cols-3">
+            {[
+              ["24/7", "Every call, every hour, every weekend.", "text-white"],
+              ["0", "Missed calls, sick days, resignations.", "text-pink"],
+              ["3", "Real businesses she answers for today.", "text-white"],
+            ].map(([n, label, color]) => (
+              <div key={label} className="bg-night px-8 py-9">
+                <div className={`font-mono text-5xl font-bold ${color}`}>{n}</div>
+                <div className="mt-2.5 text-sm text-mute">{label}</div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 02 — HOW SHE WORKS */}
+        <section id="how" className="scroll-mt-20 px-6 py-20 sm:px-14 sm:py-24">
+          <div className="mb-3 font-mono text-[13px] text-slate">02 — HOW SHE WORKS</div>
+          <h2 className="mb-12 max-w-2xl font-serif text-4xl tracking-tight sm:mb-14 sm:text-5xl">
+            One receptionist. Three places at once.
+          </h2>
+          <div className="grid gap-0.5 border-2 border-ink bg-ink sm:grid-cols-3">
+            {[
+              ["A / VOICE", "She answers the phone", "Picks up on the first ring in a warm local voice, handles the question, books the job, and takes a message only when it's actually for you."],
+              ["B / WHATSAPP", "She replies on WhatsApp", "The channel your customers actually use. Quotes, availability, addresses, follow-ups — answered in seconds, not tomorrow morning."],
+              ["C / AFTER HOURS", "She never clocks out", "The 8pm call, the Sunday enquiry, the second caller while you're mid-job. All caught, all logged, all waiting for you in the morning."],
+            ].map(([tag, h, p], i) => (
+              <Reveal key={i} delay={i * 60} className="bg-paper px-8 py-10">
+                <div className="mb-6 font-mono text-[13px] text-blue">{tag}</div>
+                <h3 className="mb-3.5 font-serif text-2xl">{h}</h3>
+                <p className="text-base leading-relaxed text-stone">{p}</p>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
+        {/* 03 — THE COMPARISON */}
+        <section className="bg-night px-6 py-20 text-cloud sm:px-14 sm:py-24">
+          <div className="mb-3 font-mono text-[13px] text-pink">03 — THE COMPARISON</div>
+          <h2 className="mb-12 max-w-3xl font-serif text-4xl tracking-tight text-white sm:text-5xl">
+            The person you hired vs. the one who never leaves.
+          </h2>
+          <div className="grid border border-edge2 md:grid-cols-2">
+            <div className="border-b border-edge2 p-9 md:border-b-0 md:border-r">
+              <div className="mb-7 font-serif text-2xl text-mute">A receptionist</div>
+              {["R14 000 / month + UIF + leave pay", "One person, one call at a time", "Office hours only — nothing after 5", "Sick days, leave, lunch breaks", "Trains for weeks, then resigns"].map((l, i, a) => (
+                <div key={i} className={`flex gap-3.5 py-3.5 text-base text-dim ${i < a.length - 1 ? "border-b border-edge" : ""}`}>
+                  <span className="font-mono text-mute2">×</span>
+                  {l}
+                </div>
+              ))}
+            </div>
+            <div className="bg-raised p-9">
+              <div className="mb-7 font-serif text-2xl text-white">Ntombi<span className="text-pink">.</span></div>
+              {["From R950 / month, flat", "Answers three callers at once", "24/7, weekends, public holidays", "Never sick, never on leave", "Answering your calls in days, forever"].map((l, i, a) => (
+                <div key={i} className={`flex gap-3.5 py-3.5 text-base text-cloud ${i < a.length - 1 ? "border-b border-edge" : ""}`}>
+                  <span className="font-mono text-pink">→</span>
+                  {l}
+                </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* LIVE DEMO — the product, running, on the page */}
-        <section id="demo" className="border-t border-mist/70 bg-mist/20">
-          <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:items-center">
-            <Reveal>
-              <span className="font-mono text-[11px] uppercase tracking-wider text-core">Live demo</span>
-              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-abyss sm:text-4xl">
-                Don&rsquo;t take our word for it. Talk to her.
-              </h2>
-              <p className="mt-5 max-w-md text-lg leading-relaxed text-inkblack/70">
-                This is the real thing, not a video. Tell Ntombi what&rsquo;s eating your time — watch her
-                work out the need, route it, and offer to book. That loop is exactly what she&rsquo;d run for
-                your customers.
-              </p>
-              <div className="mt-7">
-                <TalkToNtombi>Open her full-screen</TalkToNtombi>
-              </div>
-            </Reveal>
+        {/* 04 — WHO SHE ANSWERS FOR */}
+        <section className="px-6 py-20 sm:px-14 sm:py-24">
+          <div className="mb-3 font-mono text-[13px] text-slate">04 — WHO SHE ANSWERS FOR</div>
+          <h2 className="mb-12 max-w-3xl font-serif text-4xl tracking-tight sm:mb-14 sm:text-5xl">
+            Three real businesses. One receptionist between them.
+          </h2>
+          <div className="grid gap-6 sm:grid-cols-3">
+            {[
+              ["Fadezone", "BARBERSHOP", "Books cuts while the chairs are full. No more phone ringing over the clippers."],
+              ["Sageform", "STUDIO", "Screens enquiries and qualifies leads before they ever reach the team."],
+              ["LexisLaw", "LAW FIRM", "Takes after-hours intake so no client in a crisis ever hits voicemail."],
+            ].map(([name, tag, p], i) => (
+              <Reveal key={i} delay={i * 60} className="border border-line bg-card px-8 py-9">
+                <div className="mb-2 font-serif text-3xl">{name}</div>
+                <div className="mb-5 font-mono text-xs text-blue">{tag}</div>
+                <p className="text-[15px] leading-relaxed text-stone">{p}</p>
+              </Reveal>
+            ))}
+          </div>
+        </section>
 
-            <Reveal delay={80} className="overflow-hidden rounded-2xl border border-mist bg-white shadow-xl">
+        {/* 05 — THE ARITHMETIC */}
+        <section className="bg-night px-6 py-20 text-cloud sm:px-14 sm:py-24">
+          <div className="mb-3 font-mono text-[13px] text-pink">05 — THE ARITHMETIC</div>
+          <h2 className="mb-3 max-w-3xl font-serif text-4xl tracking-tight text-white sm:text-5xl">
+            What is a missed call actually costing you?
+          </h2>
+          <p className="mb-12 max-w-xl text-[17px] text-mute">Your inputs, your number. We don&rsquo;t claim it — you can see the maths.</p>
+          <CostCalculator />
+        </section>
+
+        {/* 06 — PRICING */}
+        <section id="pricing" className="scroll-mt-20 px-6 py-20 sm:px-14 sm:py-24">
+          <div className="mb-3 font-mono text-[13px] text-slate">06 — PRICING</div>
+          <h2 className="mb-3 max-w-3xl font-serif text-4xl tracking-tight sm:text-5xl">
+            Published, in Rands. No &ldquo;contact sales&rdquo;.
+          </h2>
+          <p className="mb-14 text-[17px] text-slate">No contracts. Cancel any month.</p>
+          <div className="grid gap-6 sm:grid-cols-3">
+            {TIERS.map((t) => (
+              <div
+                key={t.name}
+                className={`relative bg-card px-8 py-10 ${t.featured ? "border-2 border-blue" : "border border-line"}`}
+              >
+                {t.featured && (
+                  <div className="absolute -top-3.5 left-8 bg-blue px-3 py-1.5 font-mono text-[11px] uppercase tracking-wide text-white">
+                    Most popular
+                  </div>
+                )}
+                <div className="mb-6 font-mono text-[13px] text-blue">{t.name.toUpperCase()}</div>
+                <div className="font-mono text-[44px] font-bold leading-none">{t.price}</div>
+                <div className="mb-1 mt-2 text-sm text-slate">per month</div>
+                <div className="mb-7 font-mono text-[11px] text-slate">{t.setup}</div>
+                <div className="mb-8 flex flex-col gap-3 text-[15px] text-stone">
+                  {t.features.map((f) => (
+                    <div key={f}>→ {f}</div>
+                  ))}
+                </div>
+                <TalkToNtombi
+                  variant={t.featured ? "blue" : "outline"}
+                  className={`w-full justify-center px-4 py-3.5 ${t.featured ? "" : ""}`}
+                >
+                  {t.cta}
+                </TalkToNtombi>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 07 — TALK TO HER */}
+        <section className="bg-night px-6 py-20 text-cloud sm:px-14 sm:py-24">
+          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <div className="mb-3 font-mono text-[13px] text-pink">07 — TALK TO HER</div>
+              <h2 className="mb-5 font-serif text-4xl tracking-tight text-white sm:text-5xl">
+                Don&rsquo;t take our word for it. Ask her yourself.
+              </h2>
+              <p className="mb-8 max-w-md text-lg leading-relaxed text-mute">
+                Ntombi will answer anything — what she costs, what she does after hours, what happens when she
+                can&rsquo;t help. No form, no email wall.
+              </p>
+              <TalkToNtombi variant="pink" className="px-7 py-4 text-[15px]">
+                START A CONVERSATION →
+              </TalkToNtombi>
+            </div>
+            <div className="overflow-hidden border border-edge2">
               <NtombiChat variant="inline" />
-            </Reveal>
-          </div>
-        </section>
-
-        {/* PROOF — receipts, rolling counters */}
-        <section id="proof" className="border-t border-mist/70">
-          <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
-            <Reveal>
-              <span className="font-mono text-[11px] uppercase tracking-wider text-core">Proof</span>
-              <h2 className="mt-3 max-w-2xl text-3xl font-semibold tracking-tight text-abyss sm:text-4xl">
-                Twelve months of shipping. Specific beats big.
-              </h2>
-            </Reveal>
-            <div className="mt-12">
-              <ProofStats />
             </div>
           </div>
         </section>
 
-        {/* SERVICES — the five leaks */}
-        <section id="services" className="border-t border-mist/70 bg-mist/20">
-          <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
-            <Reveal>
-              <span className="font-mono text-[11px] uppercase tracking-wider text-core">What we build</span>
-              <h2 className="mt-3 max-w-2xl text-3xl font-semibold tracking-tight text-abyss sm:text-4xl">
-                Five places a business leaks. We close them.
-              </h2>
-            </Reveal>
-            <div className="mt-12">
-              <ServiceGrid />
-            </div>
-          </div>
-        </section>
-
-        {/* CLOSE */}
-        <section className="border-t border-mist/70">
-          <div className="mx-auto max-w-3xl px-5 py-24 text-center sm:px-8">
-            <Reveal>
-              <h2 className="text-3xl font-semibold tracking-tight text-abyss sm:text-5xl">
-                Every missed enquiry is a customer in someone else&rsquo;s chair.
-              </h2>
-              <p className="mx-auto mt-5 max-w-lg text-lg text-inkblack/70">
-                Talk to Ntombi for two minutes. She&rsquo;ll show you what she&rsquo;d take off your plate,
-                then book a call. No pitch.
-              </p>
-              <div className="mt-8 flex justify-center">
-                <TalkToNtombi className="!px-7 !py-4 text-base">Talk to Ntombi</TalkToNtombi>
-              </div>
-            </Reveal>
-          </div>
+        {/* 08 — QUESTIONS */}
+        <section className="px-6 py-20 sm:px-14 sm:py-24">
+          <div className="mb-3 font-mono text-[13px] text-slate">08 — QUESTIONS</div>
+          <h2 className="mb-12 max-w-xl font-serif text-4xl tracking-tight sm:mb-14 sm:text-5xl">
+            The things everyone asks.
+          </h2>
+          <Faq />
         </section>
       </main>
       <Footer />

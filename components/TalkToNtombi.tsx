@@ -4,27 +4,27 @@ import { useNtombi } from "@/app/providers";
 
 type Props = {
   children?: React.ReactNode;
-  variant?: "solid" | "ghost" | "light";
+  /** blue = on cream, pink = on dark, outline = bordered ink */
+  variant?: "blue" | "pink" | "outline";
   className?: string;
 };
 
-/** The primary interaction, reused in nav / hero / footer. */
-export function TalkToNtombi({ children = "Talk to Ntombi", variant = "solid", className = "" }: Props) {
+/** The primary interaction, reused in nav / hero / sections / footer. */
+export function TalkToNtombi({ children = "TALK TO NTOMBI →", variant = "blue", className = "" }: Props) {
   const { openNtombi } = useNtombi();
 
   const styles =
-    variant === "solid"
-      ? "bg-core text-white hover:bg-abyss"
-      : variant === "light"
-        ? "bg-white text-abyss hover:bg-mist"
-        : "border border-core/40 text-abyss hover:border-core hover:bg-mist/50";
+    variant === "blue"
+      ? "bg-blue text-white hover:bg-ink"
+      : variant === "pink"
+        ? "bg-pink text-white hover:brightness-110"
+        : "border border-ink text-ink hover:bg-ink hover:text-paper";
 
   return (
     <button
       onClick={openNtombi}
-      className={`inline-flex items-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition ${styles} ${className}`}
+      className={`inline-flex items-center gap-2 font-mono text-[13px] font-bold uppercase tracking-wide transition ${styles} ${className}`}
     >
-      <span className="grid h-5 w-5 place-items-center rounded-full bg-white/20 font-mono text-[11px]">N</span>
       {children}
     </button>
   );

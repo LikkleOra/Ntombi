@@ -1,47 +1,40 @@
 import Link from "next/link";
-import { TalkToNtombi } from "./TalkToNtombi";
-import { EMAIL, gmailLink, waLink, WHATSAPP_ALT } from "@/lib/config";
+import { waLink, gmailLink } from "@/lib/config";
 
 export function Footer() {
   return (
-    <footer className="border-t border-mist bg-white">
-      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
-        <div className="flex flex-col gap-10 sm:flex-row sm:items-start sm:justify-between">
-          <div className="max-w-sm">
-            <div className="text-lg font-semibold tracking-tight text-abyss">Veloris</div>
-            <p className="mt-2 text-sm text-inkblack/60">
-              Ntombi runs the front of your business. We build the rest.
-            </p>
-            <div className="mt-5">
-              <TalkToNtombi>Talk to Ntombi</TalkToNtombi>
-            </div>
+    <footer id="login" className="bg-night px-6 pb-12 pt-20 text-cloud sm:px-14">
+      <div className="flex flex-wrap justify-between gap-12 border-b border-edge2 pb-14">
+        <div className="max-w-md">
+          <div className="mb-5 flex items-center gap-3">
+            <span className="inline-block h-[22px] w-[22px] bg-white" />
+            <span className="font-mono text-xl font-bold text-white">NTOMBI</span>
           </div>
-
-          <div className="flex flex-col gap-2 font-mono text-[13px] text-inkblack/70">
-            <a href={waLink("Hi Veloris — I'd like to talk to Ntombi.")} target="_blank" rel="noopener noreferrer" className="hover:text-core">
-              WhatsApp · 078 596 2689
-            </a>
-            <a href={waLink("Hi Veloris — I'd like to talk to Ntombi.", WHATSAPP_ALT)} target="_blank" rel="noopener noreferrer" className="hover:text-core">
-              WhatsApp · 067 006 4969
-            </a>
-            <a href={gmailLink("Veloris enquiry", "Hi Veloris,")} target="_blank" rel="noopener noreferrer" className="hover:text-core">
-              {EMAIL}
-            </a>
-          </div>
-        </div>
-
-        {/* The one quiet door to the Back Room — earned, not advertised. */}
-        <div className="mt-12 border-t border-mist pt-6">
-          <Link
-            href="/back-room"
-            className="inline-flex items-center gap-2 font-mono text-[12px] text-inkblack/45 transition hover:text-core"
-          >
-            The Back Room — for the businesses we already work with →
-          </Link>
-          <p className="mt-4 font-mono text-[11px] text-inkblack/40">
-            Built in Johannesburg · English today · Proof figures provisional pending final numbers.
+          <p className="mb-2 text-base leading-relaxed text-mute">
+            An AI receptionist for South African service businesses. WhatsApp-native, ZAR-priced, built in Joburg.
           </p>
+          <p className="font-mono text-xs text-mute2">A Veloris product · tpb.studio</p>
         </div>
+
+        <div className="flex gap-16">
+          <div className="flex flex-col gap-3.5 text-[15px]">
+            <div className="mb-1 font-mono text-xs text-mute2">PRODUCT</div>
+            <a href="#how" className="text-dim hover:text-white">How she works</a>
+            <a href="#pricing" className="text-dim hover:text-white">Pricing</a>
+            <a href="#demo" className="text-dim hover:text-white">Ring her</a>
+          </div>
+          <div className="flex flex-col gap-3.5 text-[15px]">
+            <div className="mb-1 font-mono text-xs text-mute2">CLIENTS</div>
+            <Link href="/back-room" className="font-semibold text-pink hover:brightness-110">→ The Back Room</Link>
+            <a href={waLink("Hi Veloris — I need support with Ntombi.")} target="_blank" rel="noopener noreferrer" className="text-dim hover:text-white">Support</a>
+            <a href={gmailLink("Veloris enquiry", "Hi Veloris,")} target="_blank" rel="noopener noreferrer" className="text-dim hover:text-white">Contact</a>
+          </div>
+        </div>
+      </div>
+
+      <div className="flex flex-wrap justify-between gap-3 pt-7 font-mono text-xs text-mute2">
+        <span>© 2026 Ntombi · Veloris</span>
+        <span>Answering your calls while you read this.</span>
       </div>
     </footer>
   );
