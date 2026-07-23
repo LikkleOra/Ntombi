@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Veloris / Ntombi — editorial-brutalist design system.
+   Two surfaces: warm cream (light) + near-black (dark).
+   Accents: royal blue on light, hot pink on dark.
+   ============================================================ */
+@theme {
+  /* light surface */
+  --color-paper: #f4f2eb;   /* warm cream base */
+  --color-card: #faf9f6;    /* lifted card on cream */
+  --color-ink: #0c0c0d;     /* near-black text/borders */
+  --color-line: #d9d7cf;    /* light hairline */
+  --color-blue: #1f44e0;    /* royal blue — light-surface primary */
+  --color-slate: #6b6b70;   /* muted text on light */
+  --color-stone: #4a4a50;   /* body text on light */
+
+  /* dark surface */
+  --color-night: #0b0b0c;   /* dark base */
+  --color-raised: #111114;  /* lifted dark surface */
+  --color-cloud: #edede8;   /* primary text on dark */
+  --color-pink: #ff4e93;    /* hot pink — dark-surface accent */
+  --color-sky: #4b72ff;     /* link blue on dark */
+  --color-lime: #4ade80;    /* positive status */
+  --color-edge: #1c1c20;    /* dark hairline */
+  --color-edge2: #26262a;   /* dark border */
+  --color-mute: #8a8a90;    /* muted text on dark */
+  --color-mute2: #5a5a60;   /* faint text on dark */
+  --color-dim: #9a9aa0;     /* secondary text on dark */
+
+  --font-sans: var(--font-hanken), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-space-mono), ui-monospace, "SF Mono", monospace;
+}
+
+:root { color-scheme: light; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; }
+
+::selection { background: var(--color-blue); color: #fff; }
+
+/* range sliders (cost calculator) — styled to the system */
+input[type="range"] {
+  -webkit-appearance: none; appearance: none;
+  height: 4px; background: var(--color-edge2); outline: none; border-radius: 2px;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 20px; height: 20px; background: var(--color-pink);
+  cursor: pointer; border: 3px solid var(--color-night); box-shadow: 0 0 0 1px var(--color-pink);
+  border-radius: 50%;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 20px; height: 20px; background: var(--color-pink);
+  cursor: pointer; border: 3px solid var(--color-night); border-radius: 50%;
+}
+
+/* scroll reveal */
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+.reveal[data-in="true"] { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}
