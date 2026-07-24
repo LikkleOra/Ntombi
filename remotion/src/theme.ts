@@ -19,9 +19,13 @@ export const COLORS = {
   sky: "#4b72ff", // link blue on dark
   lime: "#4ade80", // online / positive status
 
-  // light surface — used only for the end card flash
-  paper: "#f4f2eb",
-  ink: "#0c0c0d",
+  // light surface — cream sections + end card
+  paper: "#f4f2eb", // warm cream base
+  card: "#faf9f6", // lifted card on cream
+  ink: "#0c0c0d", // near-black text/borders
+  line: "#d9d7cf", // light hairline
+  slate: "#6b6b70", // muted text on light
+  stone: "#4a4a50", // body text on light
 } as const;
 
 // Font family strings. Loaded via @remotion/google-fonts in Root.tsx.

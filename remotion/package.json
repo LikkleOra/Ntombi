@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "remotion studio",
     "build": "remotion render NtombiWeddingDemo out/ntombi-wedding-demo.mp4",
+    "build:veloris": "remotion render VelorisAgencyDemo out/veloris-agency-demo.mp4",
+    "soundtracks": "node scripts/make-soundtrack.mjs && node scripts/make-soundtrack-veloris.mjs",
     "still": "remotion still NtombiWeddingDemo out/frame.png --frame=120",
     "upgrade": "remotion upgrade"
   },
