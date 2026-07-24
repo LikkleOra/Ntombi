@@ -2,7 +2,6 @@ import React from "react";
 import {
   AbsoluteFill,
   Audio,
-  Sequence,
   interpolate,
   staticFile,
   useCurrentFrame,
@@ -93,21 +92,8 @@ export const NtombiWeddingDemo: React.FC = () => {
 
       <EndCard />
 
-      {/* ---------- AUDIO (off until files exist in /public) ---------- */}
-      {AUDIO_ENABLED && (
-        <>
-          <Audio src={staticFile(MUSIC_FILE)} volume={0.28} />
-          {MESSAGES.filter((m) => m.voice).map((m) => (
-            <Sequence
-              key={`vo-${m.id}`}
-              from={m.appearFrame}
-              durationInFrames={m.voice!.durationInFrames}
-            >
-              <Audio src={staticFile(m.voice!.file)} volume={1} />
-            </Sequence>
-          ))}
-        </>
-      )}
+      {/* ---------- AUDIO — single generated soundtrack, music-only ---------- */}
+      {AUDIO_ENABLED && <Audio src={staticFile(MUSIC_FILE)} volume={0.9} />}
     </AbsoluteFill>
   );
 };

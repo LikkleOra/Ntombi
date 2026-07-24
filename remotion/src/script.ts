@@ -92,7 +92,9 @@ export const MESSAGES: ChatMessage[] = [
 export const BOOKED_BANNER_FRAME = 645;
 export const END_CARD_FROM_FRAME = 750;
 
-// Master audio switch. Flip to true once the voiceover + music files
-// exist in /public; leave false for a clean silent render.
-export const AUDIO_ENABLED = false;
-export const MUSIC_FILE = "music-bed.mp3";
+// Audio: a single generated soundtrack (music bed + message-pop SFX +
+// booking chime), music-only by design so it plays perfectly muted on
+// feeds. Regenerate with `node scripts/make-soundtrack.mjs`.
+// Flip to false for a silent render.
+export const AUDIO_ENABLED = true;
+export const MUSIC_FILE = "soundtrack.mp3";

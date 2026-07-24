@@ -34,15 +34,28 @@ npm run still    # single frame → out/frame.png (sanity check)
   where its voiceover begins, so picture and sound stay locked.
 - **Sass level:** just the `text` fields — the timing holds.
 
-## Audio (voiceover + music)
+## Audio
 
-Off by default so a clean silent render always works. To switch it on:
+The clip is **music-only** by design — no voiceover — so it reads perfectly
+whether the viewer has sound on or off (how most people watch feeds). One
+generated soundtrack (`public/soundtrack.mp3`) carries everything:
 
-1. Drop the files in `public/`:
-   - `vo-2.mp3`, `vo-4.mp3`, `vo-6.mp3`, `vo-8.mp3` — Ntombi's four voiced lines.
-   - `music-bed.mp3` — the background bed.
-2. Set `AUDIO_ENABLED = true` in `src/script.ts`.
-3. Adjust each voice clip's `durationInFrames` to its real length, then re-render.
+- a warm ambient pad progression (vi–IV–I–V) with a soft sub bass,
+- a light, understated kick + shaker groove that fades under the end card,
+- **message "pop" SFX baked in at the exact bubble timings** (client sends
+  bright, Ntombi soft),
+- a two-note chime on the booking payoff, and a bell as the end card rises.
 
-Ntombi's lines are voiced (you *hear* her); the client's texts arrive silently
-(you *read* them) — natural for a chat, and it keeps the 30s breathing.
+It's synthesised from scratch by `scripts/make-soundtrack.mjs` — no samples,
+no dependencies, so it's original and license-safe. To change it:
+
+```bash
+node scripts/make-soundtrack.mjs                 # → out/soundtrack.wav
+npx remotion ffmpeg -i out/soundtrack.wav \
+  -codec:a libmp3lame -b:a 128k -y public/soundtrack.mp3
+```
+
+Set `AUDIO_ENABLED = false` in `src/script.ts` for a silent render. Want a
+real voice later? Drop clips in `public/` and layer `<Audio>` in
+`NtombiWeddingDemo.tsx` — the per-message `voice`/timing hooks are still in
+`src/script.ts` for exactly that.
