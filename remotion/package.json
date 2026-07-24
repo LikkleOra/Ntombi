@@ -1,0 +1,24 @@
+{
+  "name": "ntombi-remotion-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "9:16 Remotion demo clip of Ntombi (Veloris AI receptionist) guiding a wedding-guest client to the perfect hairstyle.",
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion render NtombiWeddingDemo out/ntombi-wedding-demo.mp4",
+    "still": "remotion still NtombiWeddingDemo out/frame.png --frame=120",
+    "upgrade": "remotion upgrade"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.498",
+    "@remotion/google-fonts": "4.0.498",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.498"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.7.0"
+  }
+}
