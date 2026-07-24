@@ -25,7 +25,7 @@ export type ChatMessage = {
 // Salon the demo is branded to. Swapped in one place; the header and
 // end card both read from here.
 export const SALON = {
-  name: "{{SALON}}", // TODO: replace with the real salon name
+  name: "Fadezone", // real Veloris client, from the site
   stylist: "Zanele", // named in Ntombi's booking line
 };
 
