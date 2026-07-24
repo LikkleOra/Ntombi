@@ -1,8 +1,9 @@
 /* ============================================================
-   Veloris agency-tour soundtrack. Same warm bed + groove, but the SFX
-   are timed to the SCROLL, not chat bubbles: an airy "whoosh" on each
-   section glide, a soft tick as sections settle, and a rising chime as
-   the CTA lands. Music-only. Run: node scripts/make-soundtrack-veloris.mjs
+   Veloris agency-tour SFX. Timed to the SCROLL, not chat bubbles: an
+   airy "whoosh" on each section glide, a soft tick as sections settle,
+   and a rising chime as the CTA lands. SFX only — the real track
+   ("Soweto") is the bed, layered in the composition.
+   Run: node scripts/make-soundtrack-veloris.mjs
    ============================================================ */
 
 import fs from "node:fs";
@@ -15,9 +16,8 @@ const ARRIVALS = [120, 240, 510, 660, 780];
 
 const buf = makeTrack({
   durationSec: 30,
-  bpm: 80,
-  grooveEndSec: 27,
-  padQuietFromSec: 26, // pad eases back under the CTA
+  musicBed: false, // SFX only — real song is the bed
+  normalize: false, // keep ticks subtle under the music
   cues: [
     // whoosh on each downward glide
     ...GLIDES.map((frame) => ({ kind: "whoosh", sec: f2s(frame), amp: 0.13 })),
@@ -30,7 +30,7 @@ const buf = makeTrack({
   ],
 });
 
-const out = new URL("../out/soundtrack-veloris.wav", import.meta.url);
+const out = new URL("../out/soundtrack-veloris-sfx.wav", import.meta.url);
 fs.mkdirSync(new URL("../out/", import.meta.url), { recursive: true });
 fs.writeFileSync(out, buf);
 console.log(`Wrote ${out.pathname} (${(buf.length / 1e6).toFixed(2)} MB)`);

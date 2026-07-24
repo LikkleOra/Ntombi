@@ -92,9 +92,12 @@ export const MESSAGES: ChatMessage[] = [
 export const BOOKED_BANNER_FRAME = 645;
 export const END_CARD_FROM_FRAME = 750;
 
-// Audio: a single generated soundtrack (music bed + message-pop SFX +
-// booking chime), music-only by design so it plays perfectly muted on
-// feeds. Regenerate with `node scripts/make-soundtrack.mjs`.
-// Flip to false for a silent render.
+// Audio: a real music track ("Soweto" instrumental) as the bed, with the
+// generated SFX (message pops / scroll whooshes / chimes) layered on top.
+// Each composition passes its own SFX file to <AudioBed>. Flip AUDIO_ENABLED
+// to false for a silent render.
 export const AUDIO_ENABLED = true;
-export const MUSIC_FILE = "soundtrack.mp3";
+export const SONG_FILE = "soweto.mp3";
+export const SONG_VOLUME = 0.8; // 80%, per brief
+export const SONG_START_FRAMES = 300; // start the track from 0:10 (10s * 30fps)
+export const WEDDING_SFX_FILE = "soundtrack-sfx.mp3";

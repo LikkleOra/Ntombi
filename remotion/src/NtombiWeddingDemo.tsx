@@ -1,19 +1,14 @@
 import React from "react";
-import {
-  AbsoluteFill,
-  Audio,
-  interpolate,
-  staticFile,
-  useCurrentFrame,
-} from "remotion";
+import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { COLORS, FONTS } from "./theme";
 import {
   MESSAGES,
   BOOKED_BANNER_FRAME,
   END_CARD_FROM_FRAME,
   AUDIO_ENABLED,
-  MUSIC_FILE,
+  WEDDING_SFX_FILE,
 } from "./script";
+import { AudioBed } from "./AudioBed";
 import { ChatHeader } from "./components/ChatHeader";
 import { Bubble } from "./components/Bubble";
 import { Typing } from "./components/Typing";
@@ -92,8 +87,8 @@ export const NtombiWeddingDemo: React.FC = () => {
 
       <EndCard />
 
-      {/* ---------- AUDIO — single generated soundtrack, music-only ---------- */}
-      {AUDIO_ENABLED && <Audio src={staticFile(MUSIC_FILE)} volume={0.9} />}
+      {/* ---------- AUDIO — "Soweto" bed + generated SFX ---------- */}
+      {AUDIO_ENABLED && <AudioBed sfxFile={WEDDING_SFX_FILE} />}
     </AbsoluteFill>
   );
 };

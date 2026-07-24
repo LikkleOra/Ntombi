@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Audio, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { COLORS, HEIGHT } from "./theme";
 import { SECTIONS, SCROLL_KEYS } from "./veloris/content";
 import {
@@ -12,9 +12,10 @@ import {
 } from "./veloris/sections";
 import { NtombiGuide } from "./veloris/NtombiGuide";
 import { AUDIO_ENABLED } from "./script";
+import { AudioBed } from "./AudioBed";
 
-// This tour has its own soundtrack — SFX timed to the scroll, not chat.
-const VELORIS_MUSIC = "soundtrack-veloris.mp3";
+// This tour's SFX are timed to the scroll, not chat; the music bed is shared.
+const VELORIS_SFX_FILE = "soundtrack-veloris-sfx.mp3";
 
 const SECTION_COMPONENTS = {
   hero: HeroSection,
@@ -58,7 +59,7 @@ export const VelorisAgencyDemo: React.FC = () => {
       {/* Ntombi hosts from the bottom, always present */}
       <NtombiGuide />
 
-      {AUDIO_ENABLED && <Audio src={staticFile(VELORIS_MUSIC)} volume={0.9} />}
+      {AUDIO_ENABLED && <AudioBed sfxFile={VELORIS_SFX_FILE} />}
     </AbsoluteFill>
   );
 };

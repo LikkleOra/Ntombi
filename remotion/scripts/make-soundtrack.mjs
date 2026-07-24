@@ -1,8 +1,8 @@
 /* ============================================================
-   Wedding-demo soundtrack. Music bed + message "pop" SFX baked in at
-   the exact bubble frames (see src/script.ts), a chime on the booking
-   payoff, and a bell as the end card rises. Music-only by design.
-   Run: node scripts/make-soundtrack.mjs
+   Wedding-demo SFX. Message "pop" ticks at the exact bubble frames
+   (see src/script.ts), a chime on the booking payoff, and a bell as the
+   end card rises. SFX only — the music underneath is the real track
+   ("Soweto"), layered in the composition. Run: node scripts/make-soundtrack.mjs
    ============================================================ */
 
 import fs from "node:fs";
@@ -16,9 +16,8 @@ const POPS = [
 
 const buf = makeTrack({
   durationSec: 30,
-  bpm: 80,
-  grooveEndSec: 25,
-  padQuietFromSec: 25,
+  musicBed: false, // SFX only — real song is the bed
+  normalize: false, // keep ticks subtle under the music
   cues: [
     ...POPS.map(([frame, bright]) => ({ kind: "pop", sec: f2s(frame), bright })),
     // booking payoff chime (frame 645)
@@ -30,7 +29,7 @@ const buf = makeTrack({
   ],
 });
 
-const out = new URL("../out/soundtrack.wav", import.meta.url);
+const out = new URL("../out/soundtrack-sfx.wav", import.meta.url);
 fs.mkdirSync(new URL("../out/", import.meta.url), { recursive: true });
 fs.writeFileSync(out, buf);
 console.log(`Wrote ${out.pathname} (${(buf.length / 1e6).toFixed(2)} MB)`);

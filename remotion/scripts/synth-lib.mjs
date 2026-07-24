@@ -27,6 +27,8 @@ const CHORDS = [
  * @param {number} [o.grooveStartSec]
  * @param {number} [o.grooveEndSec]
  * @param {number} [o.padQuietFromSec] pad drops in volume from here (end card)
+ * @param {boolean} [o.musicBed=true] false = SFX only (no pad/bass/groove)
+ * @param {boolean} [o.normalize=true] false = keep raw cue amplitudes
  * @param {Array}  o.cues  [{sec, kind:'pop'|'chime'|'whoosh', ...}]
  */
 export function makeTrack(o) {
@@ -144,27 +146,30 @@ export function makeTrack(o) {
   const addChime = (startSec, freq, amp) =>
     addTone(startSec, 1.2, freq, amp, 0, [[1, 1], [2, 0.5], [3, 0.25], [4, 0.12]], 0.005, 1.1);
 
-  // --- pad + sub bass ---
-  const chordLen = o.chordLen ?? 3.0;
-  const padQuiet = o.padQuietFromSec ?? Infinity;
-  for (let c = 0; c * chordLen < DUR; c++) {
-    const start = c * chordLen;
-    const chord = CHORDS[c % CHORDS.length];
-    const len = Math.min(chordLen, DUR - start);
-    const padAmp = start >= padQuiet ? 0.05 : 0.075;
-    addPad(start, len + 0.4, chord.notes, padAmp);
-    addTone(start, len + 0.2, chord.root, 0.14, 0, [[1, 1], [2, 0.2]], 0.08, 0.4);
-  }
+  const musicBed = o.musicBed !== false;
+  if (musicBed) {
+    // --- pad + sub bass ---
+    const chordLen = o.chordLen ?? 3.0;
+    const padQuiet = o.padQuietFromSec ?? Infinity;
+    for (let c = 0; c * chordLen < DUR; c++) {
+      const start = c * chordLen;
+      const chord = CHORDS[c % CHORDS.length];
+      const len = Math.min(chordLen, DUR - start);
+      const padAmp = start >= padQuiet ? 0.05 : 0.075;
+      addPad(start, len + 0.4, chord.notes, padAmp);
+      addTone(start, len + 0.2, chord.root, 0.14, 0, [[1, 1], [2, 0.2]], 0.08, 0.4);
+    }
 
-  // --- groove ---
-  const bpm = o.bpm ?? 80;
-  const beat = 60 / bpm;
-  const gStart = o.grooveStartSec ?? 0.75;
-  const gEnd = o.grooveEndSec ?? DUR;
-  for (let t = gStart; t < gEnd; t += beat) {
-    const gain = clamp((t - gStart + 0.25) / 3, 0, 1) * (t > gEnd - 3 ? clamp((gEnd - t) / 3, 0, 1) : 1);
-    addKick(t, 0.42 * gain);
-    addShaker(t + beat / 2, 0.1 * gain);
+    // --- groove ---
+    const bpm = o.bpm ?? 80;
+    const beat = 60 / bpm;
+    const gStart = o.grooveStartSec ?? 0.75;
+    const gEnd = o.grooveEndSec ?? DUR;
+    for (let t = gStart; t < gEnd; t += beat) {
+      const gain = clamp((t - gStart + 0.25) / 3, 0, 1) * (t > gEnd - 3 ? clamp((gEnd - t) / 3, 0, 1) : 1);
+      addKick(t, 0.42 * gain);
+      addShaker(t + beat / 2, 0.1 * gain);
+    }
   }
 
   // --- cues ---
@@ -175,9 +180,11 @@ export function makeTrack(o) {
   }
 
   // --- master: normalize + soft-clip + fades ---
+  // SFX-only tracks keep raw amplitudes (normalize:false) so the ticks sit
+  // subtly UNDER a real music track rather than being blown up to full scale.
   let peak = 0;
   for (let i = 0; i < N; i++) peak = Math.max(peak, Math.abs(L[i]), Math.abs(R[i]));
-  const norm = peak > 0 ? 0.85 / peak : 1;
+  const norm = o.normalize === false ? 1 : peak > 0 ? 0.85 / peak : 1;
   const fadeIn = 1.0 * SR;
   const fadeOut = 1.6 * SR;
   const softclip = (x) => Math.tanh(x * 1.1);

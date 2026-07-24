@@ -51,31 +51,33 @@ npm run build:veloris  # render → out/veloris-agency-demo.mp4
 
 ## Audio
 
-The clip is **music-only** by design — no voiceover — so it reads perfectly
-whether the viewer has sound on or off (how most people watch feeds). One
-generated soundtrack (`public/soundtrack.mp3`) carries everything:
+Both clips are **music-only** (no voiceover) so they read with sound on or off.
+Two layers, assembled by `src/AudioBed.tsx`:
 
-- a warm ambient pad progression (vi–IV–I–V) with a soft sub bass,
-- a light, understated kick + shaker groove that fades under the end card,
-- **message "pop" SFX baked in at the exact bubble timings** (client sends
-  bright, Ntombi soft),
-- a two-note chime on the booking payoff, and a bell as the end card rises.
+1. **The music bed — `public/soweto.mp3`** ("Soweto" instrumental). Held at
+   **80%**, trimmed to **start at 0:10** (`SONG_START_FRAMES`), with a short
+   fade-in and a ~1.5s fade-out under the end card. Change the track by
+   dropping a new file in `public/` and pointing `SONG_FILE` at it in
+   `src/script.ts` (also adjust `SONG_VOLUME` / `SONG_START_FRAMES`).
+   > ⚠️ "Soweto" is a copyrighted commercial track — Content ID may mute/flag
+   > it on public IG/TikTok/YouTube posts. Fine for pitches/DMs/internal; swap
+   > for a licensed track before a public feed.
 
-Both clips are scored this way. The wedding demo's pops land on chat bubbles;
-the agency demo has its **own** track (`public/soundtrack-veloris.mp3`) whose
-cues are timed to the *scroll* — an airy whoosh on each section glide and a
-rising chime as the CTA lands. Both are synthesised from scratch by the scripts
-(shared engine in `scripts/synth-lib.mjs`) — no samples, no deps, license-safe:
+2. **Generated SFX** layered on top (subtle, under the music):
+   - wedding — `public/soundtrack-sfx.mp3`: message "pop" ticks at each bubble
+     (client bright, Ntombi soft), a booking chime, a bell on the end card;
+   - agency — `public/soundtrack-veloris-sfx.mp3`: an airy whoosh on each
+     section glide, a settle tick per section, a rising chime as the CTA lands.
 
-```bash
-npm run soundtracks                              # → out/soundtrack*.wav
-npx remotion ffmpeg -i out/soundtrack.wav \
-  -codec:a libmp3lame -b:a 128k -y public/soundtrack.mp3
-npx remotion ffmpeg -i out/soundtrack-veloris.wav \
-  -codec:a libmp3lame -b:a 128k -y public/soundtrack-veloris.mp3
-```
+   These are synthesised from scratch (shared engine `scripts/synth-lib.mjs`,
+   `musicBed: false`) — no samples, no deps, license-safe. Regenerate:
 
-Set `AUDIO_ENABLED = false` in `src/script.ts` for a silent render. Want a
-real voice later? Drop clips in `public/` and layer `<Audio>` in
-`NtombiWeddingDemo.tsx` — the per-message `voice`/timing hooks are still in
-`src/script.ts` for exactly that.
+   ```bash
+   npm run soundtracks                                   # → out/*-sfx.wav
+   npx remotion ffmpeg -i out/soundtrack-sfx.wav \
+     -codec:a libmp3lame -b:a 128k -y public/soundtrack-sfx.mp3
+   npx remotion ffmpeg -i out/soundtrack-veloris-sfx.wav \
+     -codec:a libmp3lame -b:a 128k -y public/soundtrack-veloris-sfx.mp3
+   ```
+
+Set `AUDIO_ENABLED = false` in `src/script.ts` for a silent render.
